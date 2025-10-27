@@ -1,0 +1,308 @@
+{
+  "weights": {
+    "faithfulness": 1.5,
+    "specificity": 2.0,
+    "causality": 1.5,
+    "completeness": 1.0,
+    "actionability": 1.2,
+    "clarity": 0.8,
+    "consistency": 1.0,
+    "uncertainty": 0.7
+  },
+  "pairwise": [
+    {
+      "A_name": "none_spark",
+      "B_name": "depth_only",
+      "scores": {
+        "A": {
+          "faithfulness": 4.5,
+          "specificity": 4.2,
+          "causality": 4.3,
+          "completeness": 4.3,
+          "actionability": 4.2,
+          "clarity": 4.3,
+          "consistency": 4.5,
+          "uncertainty": 3.9,
+          "overall": 85.8
+        },
+        "B": {
+          "faithfulness": 3.6,
+          "specificity": 4.7,
+          "causality": 4.4,
+          "completeness": 4.2,
+          "actionability": 4.7,
+          "clarity": 4.1,
+          "consistency": 3.8,
+          "uncertainty": 4.6,
+          "overall": 85.6
+        }
+      },
+      "winner": "A",
+      "rationale": "A wins by being more faithful to its own detections and internally consistent in risk assignment. It grounds risks with explicit object positions and bboxes, ties each hazard directly to prioritized responses, and maintains consistent severity (overall danger echoed in object-level danger for VRUs and construction). B is highly specific and actionable numerically, but introduces ungrounded inferences (e.g., body orientation, normalized depths) and labels many objects as safe while describing non-trivial hazards, weakening internal consistency and urgency.",
+      "examples": [
+        "A: “Pedestrian [right-mid, large, bbox 423.9,227.7,52.0,165.0]… Begin smooth deceleration and be prepared to stop before the front edge of the CrossWalk.” vs B: “Pedestrian… depth 0.387 (near)… body orientation toward roadway suggests possible entry.”",
+        "A: “Construction… right-mid, very-large, bbox 592.1,227.7,95.1,219.7… maintain a centered to slightly left-of-center lane position.” vs B: “Construction… normalized depth 0.315 (near)… Reduce speed to work-zone limit.”",
+        "A: Overall risk ‘danger’ with pedestrian and construction marked ‘danger.’ vs B: Objects like CrossWalk and multiple cars labeled ‘safe’ while advising to stop/yield for crosswalk and merges.",
+        "A: “Defend against right-side cut-in… apply mild brake if the right-mid car encroaches.” vs B: “Anticipate right-lane vehicles shifting left… maintain steady speed and yield space.”"
+      ]
+    },
+    {
+      "A_name": "none_spark",
+      "B_name": "distance_only",
+      "scores": {
+        "A": {
+          "faithfulness": 4,
+          "specificity": 4,
+          "causality": 4,
+          "completeness": 4,
+          "actionability": 4,
+          "clarity": 4,
+          "consistency": 5,
+          "uncertainty": 4,
+          "overall": 82.1
+        },
+        "B": {
+          "faithfulness": 3,
+          "specificity": 5,
+          "causality": 5,
+          "completeness": 5,
+          "actionability": 5,
+          "clarity": 4,
+          "consistency": 3,
+          "uncertainty": 3,
+          "overall": 85.2
+        }
+      },
+      "winner": "B",
+      "rationale": "B is more concrete and actionable: it provides numeric control targets (decel ≤2.5 m/s^2, ≥3 s gap, px distance hints) and clear causal links between signals, pedestrians, and yielding. A is strong and internally consistent with precise bboxes and prioritized strategies, but offers fewer quantitative thresholds. Despite B’s minor inconsistencies (e.g., labeling construction as safe in the object guide while citing work-zone risk), its higher specificity, causality, completeness, and actionability outweigh A’s advantages in consistency and uncertainty handling.",
+      "examples": [
+        "Actionability: A — “Begin smooth deceleration… remain in current lane.” vs B — “Limit deceleration to ≤2.5 m/s^2… maintain a minimum 3-second following gap.”",
+        "Specificity: A — “Pedestrian [right-mid, large, bbox 423.9,227.7,52.0,165.0]” vs B — “Pedestrian-1 near (≈135 px)… Crosswalk near (≈120 px).”",
+        "Causality: A — “Do not enter the crosswalk unless it is fully clear.” vs B — “Permissive indication does not grant right-of-way over pedestrians; proceed only when crosswalk is fully clear.”",
+        "Consistency issue in B: Scenario — “Work zone narrows usable space…” vs Object guide — “Construction-1 (right-side) risk: safe.”",
+        "Uncertainty handling: A — “Low-confidence detection; monitor” and “do not assume right-of-way from signal-related detections” vs B — few explicit low-confidence notes."
+      ]
+    },
+    {
+      "A_name": "none_spark",
+      "B_name": "spark",
+      "scores": {
+        "A": {
+          "faithfulness": 4,
+          "specificity": 4,
+          "causality": 5,
+          "completeness": 5,
+          "actionability": 5,
+          "clarity": 4,
+          "consistency": 4,
+          "uncertainty": 4,
+          "overall": 87.6
+        },
+        "B": {
+          "faithfulness": 3,
+          "specificity": 5,
+          "causality": 4,
+          "completeness": 5,
+          "actionability": 5,
+          "clarity": 5,
+          "consistency": 3,
+          "uncertainty": 5,
+          "overall": 86.6
+        }
+      },
+      "winner": "A",
+      "rationale": "Both are well-structured and actionable. A is slightly stronger on causal linkage and conflict-specific strategies (e.g., right-side cut-in due to construction) with consistent prioritying, while B excels in numeric detail and uncertainty handling (conf, depth_norm). However, B shows internal inconsistency by labeling Construction as “safe” despite highlighting work-zone risk, lowering faithfulness/consistency. A’s minor distance-hint quirks are less impactful. Given weights, A edges out due to stronger causality and consistency.",
+      "examples": [
+        "Causality: A — “Right-adjacent vehicle merges/cuts in to avoid construction.” vs B — “Adjacent vehicle lateral encroachment while reacting to pedestrian.”",
+        "Uncertainty: B — “conf=0.31; low-confidence detection.” vs A — “Low-confidence detection; monitor.”",
+        "Specificity: B — “depth_norm 0.387; conf=0.922.” vs A — “bbox 423.9,227.7,52.0,165.0; time_horizon_sec 0.8.”",
+        "Consistency: A — “Construction … risk: danger; maintain buffer.” vs B — “Construction … risk: safe” alongside “Work-zone … narrows usable lane … increases risk.”",
+        "Actionability: B — “Maintain >3 s headway; contingency: firm straight-line braking.” vs A — “ACC-style following; defend against right-side cut-in … mild brake if encroaches.”"
+      ]
+    },
+    {
+      "A_name": "depth_only",
+      "B_name": "distance_only",
+      "scores": {
+        "A": {
+          "faithfulness": 4.5,
+          "specificity": 4.7,
+          "causality": 4.3,
+          "completeness": 4.2,
+          "actionability": 4.6,
+          "clarity": 4.2,
+          "consistency": 4.4,
+          "uncertainty": 4.5,
+          "overall": 89.1
+        },
+        "B": {
+          "faithfulness": 4.2,
+          "specificity": 4.5,
+          "causality": 4.4,
+          "completeness": 4.5,
+          "actionability": 4.4,
+          "clarity": 4.5,
+          "consistency": 4.0,
+          "uncertainty": 3.9,
+          "overall": 86.6
+        }
+      },
+      "winner": "A",
+      "rationale": "Both are structured and causal, but A is more internally consistent, numerically concrete, and explicit about uncertainty. A gives tighter, lane-position–level guidance and concrete thresholds (decel, headway, stopping rules) that map directly to controllable actions, while maintaining scenario-to-object coherence. B is thorough and clear but shows minor descriptor inconsistencies and less explicit uncertainty handling.",
+      "examples": [
+        "A specificity/actionability: \"Max deceleration 2.0 m/s^2; ... increase ACC headway to 3.0–3.5 s; slight center-left bias within lane.\"",
+        "B specificity: \"Deceleration ≤2.5 m/s^2; ACC gap to maximum; ramp acceleration ≤0.8 m/s^2.\"",
+        "A uncertainty: \"Confidence moderate; corroborate with other signal heads\" and \"Low confidence duplicate of nearby vehicles.\"",
+        "B uncertainty: \"Low-confidence detection; confirm visually\" (few other uncertainty cues).",
+        "A consistency: Crosswalk risk managed via pedestrian-focused priorities and stop-line constraints across sections.",
+        "B minor inconsistency: distance descriptors vary (e.g., \"mid-left far\" vs \"near/near‑mid\" for left cluster objects), creating slight ambiguity."
+      ]
+    },
+    {
+      "A_name": "depth_only",
+      "B_name": "spark",
+      "scores": {
+        "A": {
+          "faithfulness": 4.5,
+          "specificity": 4.4,
+          "causality": 4.3,
+          "completeness": 4.2,
+          "actionability": 4.6,
+          "clarity": 4.6,
+          "consistency": 4.5,
+          "uncertainty": 4.0,
+          "overall": 88.0
+        },
+        "B": {
+          "faithfulness": 4.7,
+          "specificity": 4.6,
+          "causality": 4.6,
+          "completeness": 4.5,
+          "actionability": 4.4,
+          "clarity": 4.4,
+          "consistency": 4.3,
+          "uncertainty": 4.7,
+          "overall": 90.8
+        }
+      },
+      "winner": "B",
+      "rationale": "B is more concrete and causal overall: it systematically adds confidence scores and bounding boxes, explicitly treats low-confidence signals and occlusions, and ties responses to right-of-way and visibility constraints. A is very clear and highly actionable with quantified thresholds (e.g., 2.0 m/s^2, 3.0–3.5 s headway), but B’s richer uncertainty handling, occlusion scenario, and consistent cause-effect linking to yielding behavior make it more comprehensive and faithful to detections.",
+      "examples": [
+        "Specificity: A — \"Max deceleration 2.0 m/s^2; ... headway to at least 3.0–3.5 seconds\" vs B — \"bbox=[423.9,227.7,52.0,165.0], conf=0.922\" and depth_norm per object.",
+        "Uncertainty: A — \"Confidence moderate; treat with caution\" vs B — \"conf=0.56; low confidence—cross-check with environment\" and explicit low-confidence notes across objects.",
+        "Causality/Rules: A — \"If yellow appears and stopping is feasible under 2.0 m/s^2, stop\" vs B — \"Do not proceed on a permissive indication if the crosswalk is occupied; explicitly yield.\"",
+        "Completeness: B adds \"Occlusion from larger vehicles reduces pedestrian visibility\" with mitigation, absent in A.",
+        "Contingency action: A — \"avoid sudden steering; allow merging only if safe headway remains\" vs B — \"Contingency: apply firm straight-line braking; avoid swerving; allow ABS/ESC to manage slip.\""
+      ]
+    },
+    {
+      "A_name": "distance_only",
+      "B_name": "spark",
+      "scores": {
+        "A": {
+          "faithfulness": 4,
+          "specificity": 4,
+          "causality": 5,
+          "completeness": 5,
+          "actionability": 5,
+          "clarity": 5,
+          "consistency": 5,
+          "uncertainty": 3,
+          "overall": 89.9
+        },
+        "B": {
+          "faithfulness": 5,
+          "specificity": 5,
+          "causality": 4,
+          "completeness": 4,
+          "actionability": 4,
+          "clarity": 4,
+          "consistency": 4,
+          "uncertainty": 5,
+          "overall": 88.7
+        }
+      },
+      "winner": "A",
+      "rationale": "A is more structured, clearly labeled, and prescriptive for control: it links risks to prioritized responses with concrete thresholds (deceleration, headway, acceleration) and lane policies, and covers resume conditions. B is numerically rich at the detection level (bboxes, confidences) and handles uncertainty well, but uses generic object labels, includes duplicate/low-confidence items that dilute clarity, and offers fewer control-level numeric constraints. Overall, A is more causal, complete, and actionable despite B’s superior uncertainty reporting.",
+      "examples": [
+        "A: \"Limit deceleration to comfortable range (≤2.5 m/s^2)... maintain a minimum 3-second following gap.\" vs B: \"Begin smooth, progressive deceleration... maintain >3 s headway\" (no decel numbers).",
+        "A: \"After the crosswalk is fully clear... ramp acceleration smoothly (≤0.8 m/s^2)\" vs B: no explicit resume/acceleration limits.",
+        "A: \"Car-4 (ahead-left) — risk: danger... anticipate encroachment\" vs B: generic \"car... monitor\" without unique IDs or lane-relative context.",
+        "A: \"Signal-TSL-1 — Low-confidence detection; confirm visually\" vs B: multiple signals with bbox/conf but mixed clarity for operational impact.",
+        "B: \"Pedestrian/person... likely the same pedestrian instance; bbox=..., conf=0.839\" shows strong uncertainty handling; A rarely quantifies uncertainty beyond signals.",
+        "B: \"truck — risk: safe... may hide pedestrians\" shows slight risk labeling mismatch; A marks occluders as \"caution\" aligning with rationale."
+      ]
+    }
+  ],
+  "leaderboard": [
+    {
+      "model": "spark",
+      "avg_metrics": {
+        "faithfulness": 4.233,
+        "specificity": 4.867,
+        "causality": 4.2,
+        "completeness": 4.5,
+        "actionability": 4.467,
+        "clarity": 4.467,
+        "consistency": 3.767,
+        "uncertainty": 4.9
+      },
+      "avg_overall": 88.7,
+      "wins": 1,
+      "losses": 2,
+      "ties": 0
+    },
+    {
+      "model": "depth_only",
+      "avg_metrics": {
+        "faithfulness": 4.2,
+        "specificity": 4.6,
+        "causality": 4.333,
+        "completeness": 4.2,
+        "actionability": 4.633,
+        "clarity": 4.3,
+        "consistency": 4.233,
+        "uncertainty": 4.367
+      },
+      "avg_overall": 87.57,
+      "wins": 1,
+      "losses": 2,
+      "ties": 0
+    },
+    {
+      "model": "distance_only",
+      "avg_metrics": {
+        "faithfulness": 3.733,
+        "specificity": 4.5,
+        "causality": 4.8,
+        "completeness": 4.833,
+        "actionability": 4.8,
+        "clarity": 4.5,
+        "consistency": 4.0,
+        "uncertainty": 3.3
+      },
+      "avg_overall": 87.23,
+      "wins": 2,
+      "losses": 1,
+      "ties": 0
+    },
+    {
+      "model": "none_spark",
+      "avg_metrics": {
+        "faithfulness": 4.167,
+        "specificity": 4.067,
+        "causality": 4.433,
+        "completeness": 4.433,
+        "actionability": 4.4,
+        "clarity": 4.1,
+        "consistency": 4.5,
+        "uncertainty": 3.967
+      },
+      "avg_overall": 85.17,
+      "wins": 2,
+      "losses": 1,
+      "ties": 0
+    }
+  ],
+  "note": "avg_overall는 각 모델이 참여한 모든 페어에서의 overall(0-100) 평균"
+}

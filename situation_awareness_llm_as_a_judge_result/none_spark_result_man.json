@@ -1,0 +1,196 @@
+{
+  "overall_risk_level": "danger",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Pedestrian from right steps into crosswalk and into ego lane",
+      "risk_rationale": "A Pedestrian/person is detected right-mid with large size_hint and tall bbox (Pedestrian [right-mid, large, bbox 423.9,227.7,52.0,165.0]; person [right-mid, large, bbox 422.2,227.2,48.5,154.5]) indicating close proximity; CrossWalk is front-mid (small) suggesting we are approaching it.",
+      "objects_involved": [
+        "Pedestrian[right-mid,large,bbox 423.9,227.7,52.0,165.0]",
+        "person[right-mid,large,bbox 422.2,227.2,48.5,154.5]",
+        "CrossWalk[front-mid,small,bbox 296.9,216.8,107.4,8.8]"
+      ],
+      "time_horizon_sec": 0.8
+    },
+    {
+      "risk_situation": "Lead/near-ahead vehicle slows or stops at/near crosswalk",
+      "risk_rationale": "A car is ahead-right with medium size_hint (car [right-mid, medium, bbox 376.3,215.5,56.2,57.5]) implying moderate proximity, and a CrossWalk is front-mid; the vehicle may brake for pedestrians or intersection.",
+      "objects_involved": [
+        "car[right-mid,medium,bbox 376.3,215.5,56.2,57.5]",
+        "CrossWalk[front-mid,small,bbox 296.9,216.8,107.4,8.8]"
+      ],
+      "time_horizon_sec": 1.2
+    },
+    {
+      "risk_situation": "Right-side work zone narrows usable lane and reduces lateral clearance",
+      "risk_rationale": "Construction object is right-mid with very-large size_hint and large bbox (592.1,227.7,95.1,219.7), indicating it is very close on the right and may intrude into the lane edge.",
+      "objects_involved": [
+        "Construction[right-mid,very-large,bbox 592.1,227.7,95.1,219.7]"
+      ],
+      "time_horizon_sec": 1.6
+    },
+    {
+      "risk_situation": "Right-adjacent vehicle merges/cuts in to avoid construction",
+      "risk_rationale": "A car is right-mid with medium size_hint (car [540.6,222.1,73.7,50.7]) alongside the work zone; it may shift left unexpectedly to clear the Construction object.",
+      "objects_involved": [
+        "car[right-mid,medium,bbox 540.6,222.1,73.7,50.7]",
+        "Construction[right-mid,very-large,bbox 592.1,227.7,95.1,219.7]"
+      ],
+      "time_horizon_sec": 2.0
+    },
+    {
+      "risk_situation": "Intersection/crossing uncertainty; potential cross-traffic or turning vehicles",
+      "risk_rationale": "Presence of signal-related objects (PermissiveStraightandLeft [right-far, small], TrafficStraightandLeft signs [right-far, small]) suggests an intersection ahead; do not assume right-of-way from these objects alone.",
+      "objects_involved": [
+        "PermissiveStraightandLeft[right-far,small,bbox 420.6,120.4,12.1,16.7]",
+        "TrafficStraightandLeft[right-far,small,bbox 404.4,124.0,22.3,8.4]",
+        "TrafficStraightandLeft[right-far,small,bbox 438.4,124.7,21.4,7.9]"
+      ],
+      "time_horizon_sec": 2.5
+    },
+    {
+      "risk_situation": "Additional VRU appears from periphery (left-side pedestrian) increasing complexity",
+      "risk_rationale": "A person is detected left-mid with small size_hint (bbox 139.2,209.4,8.1,19.2) albeit low confidence; maintain vigilance for multi-directional pedestrian movements.",
+      "objects_involved": [
+        "person[left-mid,small,bbox 139.2,209.4,8.1,19.2]"
+      ],
+      "time_horizon_sec": 3.0
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Begin smooth deceleration and be prepared to stop before the front edge of the CrossWalk; yield to any pedestrian movement from the right",
+      "rationale": "Close-proximity pedestrian(s) on right-mid (large size_hint) near a front-mid CrossWalk require immediate yielding behavior",
+      "constraints": "Keep braking progressive and within comfort; avoid abrupt steering; remain in current lane"
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Increase headway to the car ahead and match its speed with gentle throttle lift",
+      "rationale": "car [right-mid, medium] ahead may slow for crosswalk/intersection; early gap increase reduces need for hard braking",
+      "constraints": "ACC-style following; no overtaking near crosswalk or work zone"
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Maintain a centered to slightly left-of-center lane position to maximize clearance from right-side Construction and pedestrians",
+      "rationale": "Construction is very close on right-mid (very-large) and pedestrians are right-mid; slight in-lane offset increases lateral buffer",
+      "constraints": "No lane change; verify lane markings/space; avoid sudden lateral inputs"
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Do not enter the crosswalk unless it is fully clear of pedestrians; proceed at crawl speed if visibility is limited",
+      "rationale": "VRUs may be partially occluded by the right-mid car and Construction; ensuring crosswalk clearance prevents conflict",
+      "constraints": "Yielding takes precedence; stop if any uncertainty"
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Defend against right-side cut-in: hold lane, don’t accelerate into gaps, and apply mild brake if the right-mid car encroaches",
+      "rationale": "car [right-mid, medium] near Construction may merge left unexpectedly",
+      "constraints": "Maintain smooth deceleration; avoid honking or aggressive maneuvers unless collision is imminent"
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Approach the intersection area cautiously and scan left/right; do not assume right-of-way from signal-related detections",
+      "rationale": "Signal objects detected (right-far, small) indicate intersection presence but not state",
+      "constraints": "Proceed only when path is clear; keep speed low"
+    },
+    {
+      "priority": 7,
+      "response_strategy": "Monitor peripheral/distant objects (left-mid small person, small vehicles front/left) and keep lane discipline",
+      "rationale": "Low-confidence or far objects can still become relevant; stable lane-keeping reduces risk",
+      "constraints": "No lane departures unless lane is confirmed blocked and lateral clearance is safe"
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Pedestrian (right-mid, large)",
+      "risk": "danger",
+      "distance_hint": "close",
+      "depth_hint": "right-mid",
+      "risk_response_advice": "Yield fully; begin smooth deceleration to a stop before the crosswalk; monitor for step-off into lane"
+    },
+    {
+      "label": "person (right-mid, large)",
+      "risk": "danger",
+      "distance_hint": "close",
+      "depth_hint": "right-mid",
+      "risk_response_advice": "Treat as a pedestrian near lane edge; keep strong lateral buffer and be ready to stop"
+    },
+    {
+      "label": "person (left-mid, small)",
+      "risk": "caution",
+      "distance_hint": "far",
+      "depth_hint": "left-mid",
+      "risk_response_advice": "Monitor periphery; maintain lane and speed control; reassess if motion towards roadway is observed"
+    },
+    {
+      "label": "CrossWalk (front-mid, small)",
+      "risk": "caution",
+      "distance_hint": "far",
+      "depth_hint": "front-mid",
+      "risk_response_advice": "Treat as a potential stop line; do not enter if any pedestrian presence or uncertainty exists"
+    },
+    {
+      "label": "Construction (right-mid, very-large)",
+      "risk": "danger",
+      "distance_hint": "very-close",
+      "depth_hint": "right-mid",
+      "risk_response_advice": "Maintain in-lane position away from right edge; keep speed reduced; avoid steering towards the work zone"
+    },
+    {
+      "label": "car (right-mid, medium, bbox 376.3,215.5,56.2,57.5)",
+      "risk": "caution",
+      "distance_hint": "moderate",
+      "depth_hint": "right-mid",
+      "risk_response_advice": "Increase following gap; anticipate braking near the crosswalk; avoid passing"
+    },
+    {
+      "label": "car (right-mid, medium, bbox 540.6,222.1,73.7,50.7)",
+      "risk": "caution",
+      "distance_hint": "moderate",
+      "depth_hint": "right-mid",
+      "risk_response_advice": "Watch for leftward merge due to construction; be prepared to yield space with gentle braking"
+    },
+    {
+      "label": "car (front-mid, small, bbox 335.6,200.0,37.0,24.6)",
+      "risk": "caution",
+      "distance_hint": "far",
+      "depth_hint": "front-mid",
+      "risk_response_advice": "Monitor as a potential distant lead; keep steady speed and lane"
+    },
+    {
+      "label": "car (left-mid, small, bbox 260.5,202.8,27.1,21.0)",
+      "risk": "caution",
+      "distance_hint": "far",
+      "depth_hint": "left-mid",
+      "risk_response_advice": "Maintain lane and lateral buffer; avoid drifting left"
+    },
+    {
+      "label": "truck (front-mid, small)",
+      "risk": "caution",
+      "distance_hint": "far",
+      "depth_hint": "front-mid",
+      "risk_response_advice": "Low-confidence detection; monitor without aggressive action"
+    },
+    {
+      "label": "bus (front-mid, small)",
+      "risk": "caution",
+      "distance_hint": "far",
+      "depth_hint": "front-mid",
+      "risk_response_advice": "Maintain awareness; adjust only if its motion becomes relevant"
+    },
+    {
+      "label": "PermissiveStraightandLeft (right-far, small)",
+      "risk": "caution",
+      "distance_hint": "far",
+      "depth_hint": "right-far",
+      "risk_response_advice": "Intersection likely ahead; do not infer signal state; proceed only when path is clear"
+    },
+    {
+      "label": "TrafficStraightandLeft (right-far, small)",
+      "risk": "caution",
+      "distance_hint": "far",
+      "depth_hint": "right-far",
+      "risk_response_advice": "Intersection signage present; maintain low approach speed and scan for cross traffic"
+    }
+  ]
+}

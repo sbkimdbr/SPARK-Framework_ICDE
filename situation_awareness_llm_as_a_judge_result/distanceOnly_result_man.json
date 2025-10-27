@@ -1,0 +1,234 @@
+{
+  "overall_risk_level": "danger",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Pedestrian steps into the marked crosswalk in ego lane, requiring immediate yielding and a controlled stop.",
+      "risk_rationale": "Crosswalk ahead with multiple pedestrian detections at short range; legal duty to yield and avoid entering the crosswalk while occupied.",
+      "objects_involved": [
+        "Crosswalk-1 (ahead)",
+        "Pedestrian-1 (ahead-right)",
+        "Pedestrian-2 (adjacent)"
+      ],
+      "time_horizon_sec": 1.2
+    },
+    {
+      "risk_situation": "Lead vehicle brakes sharply near the crosswalk due to pedestrian right-of-way.",
+      "risk_rationale": "Danger-class lead car at short range likely to decelerate unpredictably for crossing pedestrians.",
+      "objects_involved": [
+        "Car-1 (ahead-center)",
+        "Crosswalk-1 (ahead)",
+        "Pedestrian-1 (ahead-right)"
+      ],
+      "time_horizon_sec": 1.4
+    },
+    {
+      "risk_situation": "Ahead-left vehicle encroaches or cuts into ego lane to pass stopped traffic near the crosswalk.",
+      "risk_rationale": "Danger-class car ahead-left close to ego lane boundary; common behavior near crosswalk queues.",
+      "objects_involved": [
+        "Car-4 (ahead-left)",
+        "Car-1 (ahead-center)"
+      ],
+      "time_horizon_sec": 1.7
+    },
+    {
+      "risk_situation": "Hidden pedestrian emerges from behind mid-left vehicle cluster into the crosswalk.",
+      "risk_rationale": "Truck/bus and cars mid-left create occlusions of the crosswalk approach.",
+      "objects_involved": [
+        "Truck-1 (mid-left occluder)",
+        "Bus-1 (mid-left far)",
+        "Car-3 (mid-left far)",
+        "Car-5 (mid-left cluster)",
+        "Crosswalk-1 (ahead)"
+      ],
+      "time_horizon_sec": 1.8
+    },
+    {
+      "risk_situation": "Right-lane vehicle merges into ego lane to avoid curbside construction.",
+      "risk_rationale": "Construction on the right and adjacent right-lane vehicles increase merge likelihood.",
+      "objects_involved": [
+        "Construction-1 (right-side)",
+        "Car-2 (right-lane)",
+        "Car-6 (right-lane far)"
+      ],
+      "time_horizon_sec": 2.0
+    },
+    {
+      "risk_situation": "Signal state ambiguity (permissive straight/left) conflicts with pedestrian yielding requirements.",
+      "risk_rationale": "Permissive indication does not grant right-of-way over pedestrians; misinterpretation may cause violation.",
+      "objects_involved": [
+        "Signal-Permissive-1",
+        "Signal-TSL-1",
+        "Signal-TSL-2",
+        "Crosswalk-1 (ahead)",
+        "Pedestrian-1 (ahead-right)"
+      ],
+      "time_horizon_sec": 2.5
+    },
+    {
+      "risk_situation": "Work zone narrows usable space near curb, increasing side-swipe risk if vehicles drift.",
+      "risk_rationale": "Construction hardware and activity at curbside reduce lateral clearance.",
+      "objects_involved": [
+        "Construction-1 (right-side)"
+      ],
+      "time_horizon_sec": 3.0
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Begin smooth deceleration and prepare to stop before the crosswalk stop line; set ACC target speed to near 0 and increase time gap to maximum.",
+      "rationale": "Pedestrian and crosswalk ahead at short range; legal obligation to yield and avoid entering the crosswalk.",
+      "constraints": "Limit deceleration to comfortable range (≤2.5 m/s^2) unless collision is imminent; keep straight and maintain lane center; activate brake lights promptly."
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Track the lead vehicle with ACC and be ready for abrupt slowing; maintain a minimum 3-second following gap.",
+      "rationale": "Lead car may brake unexpectedly for pedestrians or the intersection.",
+      "constraints": "Do not close distance while pedestrians are present; avoid sudden steering; verify rear-traffic status before increasing brake pressure."
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Hold lane-keeping at center; do not change lanes or overtake stopped/slow vehicles near the crosswalk.",
+      "rationale": "Cut-ins and lane changes near crosswalks increase conflict risk.",
+      "constraints": "Only consider lateral maneuvering if the lane is confirmed blocked and safe clearance exists; not currently confirmed."
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Actively scan for additional/occluded pedestrians from the left vehicle cluster; prepare for immediate but controlled braking.",
+      "rationale": "Occlusions from truck/bus/cars can hide late entrants into the crosswalk.",
+      "constraints": "Maintain straight path; avoid horn unless necessary to prevent collision; keep deceleration smooth."
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Verify traffic signal state; if permissive, proceed only when crosswalk is fully clear and path is legal.",
+      "rationale": "Permissive indications do not override pedestrian right-of-way.",
+      "constraints": "If signal changes to yellow/red during approach, continue controlled stopping; do not enter intersection on late yellow when stopping distance allows."
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Maintain safe lateral clearance from the right-side construction and anticipate potential right-lane merges.",
+      "rationale": "Work zone and adjacent vehicles increase lateral conflict risk.",
+      "constraints": "Keep within lane boundaries; avoid drifting right; be prepared to yield space if a merge is unavoidable."
+    },
+    {
+      "priority": 7,
+      "response_strategy": "After the crosswalk is fully clear and legal to proceed, resume with gentle acceleration.",
+      "rationale": "Minimizes jerk and preserves safety margin after yielding.",
+      "constraints": "Ramp acceleration smoothly (≤0.8 m/s^2); re-establish 3+ second following gap promptly."
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Construction-1 (right-side)",
+      "risk": "safe",
+      "distance_hint": "far (≈235 px)",
+      "depth_hint": "right curb/side, ahead",
+      "risk_response_advice": "Maintain lane center and lateral clearance; anticipate worker/equipment presence; no lane change unless lane is confirmed blocked."
+    },
+    {
+      "label": "Signal-Permissive-1",
+      "risk": "safe",
+      "distance_hint": "far (≈232 px)",
+      "depth_hint": "overhead signal, ahead",
+      "risk_response_advice": "Treat as permissive only; do not assume right-of-way over pedestrians; verify with roadway indications before proceeding."
+    },
+    {
+      "label": "Pedestrian-1 (ahead-right)",
+      "risk": "danger",
+      "distance_hint": "near (≈135 px)",
+      "depth_hint": "crosswalk area, ahead-right of ego lane",
+      "risk_response_advice": "Yield fully and prepare to stop before the crosswalk; do not creep into the crosswalk until completely clear."
+    },
+    {
+      "label": "Signal-TSL-1",
+      "risk": "safe",
+      "distance_hint": "far (≈223 px)",
+      "depth_hint": "overhead signal, ahead",
+      "risk_response_advice": "Low-confidence detection; confirm visually; comply with current signal but prioritize pedestrian right-of-way."
+    },
+    {
+      "label": "Signal-TSL-2",
+      "risk": "safe",
+      "distance_hint": "far (≈233 px)",
+      "depth_hint": "overhead signal, ahead",
+      "risk_response_advice": "Cross-check with other signals; do not rely solely on this indication due to low confidence."
+    },
+    {
+      "label": "Crosswalk-1 (ahead)",
+      "risk": "danger",
+      "distance_hint": "near (≈120 px)",
+      "depth_hint": "in ego path, ahead",
+      "risk_response_advice": "Stop before the stop line/near edge; never enter while occupied; proceed only when fully clear and legal."
+    },
+    {
+      "label": "Car-1 (ahead-center)",
+      "risk": "danger",
+      "distance_hint": "near (≈127 px)",
+      "depth_hint": "directly ahead in ego lane",
+      "risk_response_advice": "Increase following gap to ≥3 s; expect sudden braking; avoid overtaking near crosswalk."
+    },
+    {
+      "label": "Pedestrian-2 (adjacent)",
+      "risk": "danger",
+      "distance_hint": "near (≈134 px)",
+      "depth_hint": "near crosswalk, similar position to Pedestrian-1",
+      "risk_response_advice": "Track as separate ID but treat as same pedestrian cluster; maintain stop readiness and yield."
+    },
+    {
+      "label": "Car-2 (right-lane)",
+      "risk": "safe",
+      "distance_hint": "mid (≈204 px)",
+      "depth_hint": "adjacent right lane, ahead",
+      "risk_response_advice": "Monitor for merges toward ego lane near construction; maintain steady speed and spacing."
+    },
+    {
+      "label": "Car-3 (mid-left far)",
+      "risk": "caution",
+      "distance_hint": "near-mid (≈139 px)",
+      "depth_hint": "ahead-left cluster",
+      "risk_response_advice": "Potential occluder/cut-in; avoid drawing level with it; keep buffer and watch turn signals and lateral drift."
+    },
+    {
+      "label": "Car-4 (ahead-left)",
+      "risk": "danger",
+      "distance_hint": "near (≈134 px)",
+      "depth_hint": "ahead-left, near lane boundary",
+      "risk_response_advice": "Anticipate encroachment; hold lane center and be ready to brake; do not attempt to pass."
+    },
+    {
+      "label": "Truck-1 (mid-left occluder)",
+      "risk": "caution",
+      "distance_hint": "near (≈137 px)",
+      "depth_hint": "ahead-left, larger vehicle",
+      "risk_response_advice": "Treat as significant occluder of pedestrians/traffic; slow approach and widen visual scan."
+    },
+    {
+      "label": "Bus-1 (mid-left far)",
+      "risk": "caution",
+      "distance_hint": "near-mid (≈151 px)",
+      "depth_hint": "ahead-left, large vehicle",
+      "risk_response_advice": "Another occluder; expect late-emerging pedestrians; maintain reduced speed."
+    },
+    {
+      "label": "Car-5 (mid-left cluster)",
+      "risk": "caution",
+      "distance_hint": "near (≈136 px)",
+      "depth_hint": "ahead-left cluster near crosswalk",
+      "risk_response_advice": "Do not rely on its movement to infer crosswalk safety; maintain independent verification."
+    },
+    {
+      "label": "Car-6 (right-lane far)",
+      "risk": "safe",
+      "distance_hint": "mid (≈199 px)",
+      "depth_hint": "adjacent right lane, farther ahead",
+      "risk_response_advice": "Low immediate risk; monitor for lane change toward ego lane near work zone."
+    },
+    {
+      "label": "Pedestrian-3 (left sidewalk)",
+      "risk": "safe",
+      "distance_hint": "mid (≈189 px)",
+      "depth_hint": "left sidewalk/curb",
+      "risk_response_advice": "Continue monitoring for intent to enter the roadway; keep speed moderated until crosswalk area is clear."
+    }
+  ]
+}

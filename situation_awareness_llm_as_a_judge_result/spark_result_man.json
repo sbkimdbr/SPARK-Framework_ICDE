@@ -1,0 +1,238 @@
+{
+  "overall_risk_level": "danger",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Pedestrian may enter/occupy the crosswalk directly ahead of ego lane",
+      "risk_rationale": "Close-range pedestrian detected on right near crosswalk markings; pedestrians have right-of-way; short stopping distance required",
+      "objects_involved": [
+        "Pedestrian",
+        "person",
+        "CrossWalk"
+      ],
+      "time_horizon_sec": 1.2
+    },
+    {
+      "risk_situation": "Lead vehicle braking/yielding for crosswalk",
+      "risk_rationale": "Vehicle ahead at mid-range likely to slow/stop for pedestrian; cut-in or brake cascade possible",
+      "objects_involved": [
+        "car",
+        "CrossWalk",
+        "Pedestrian"
+      ],
+      "time_horizon_sec": 1.8
+    },
+    {
+      "risk_situation": "Traffic signal ambiguity or phase change near crosswalk",
+      "risk_rationale": "Low-confidence traffic light detections; possible imminent yellow/red while pedestrian present",
+      "objects_involved": [
+        "TrafficStraightandLeft",
+        "PermissiveStraightandLeft",
+        "CrossWalk"
+      ],
+      "time_horizon_sec": 2.2
+    },
+    {
+      "risk_situation": "Adjacent vehicle lateral encroachment while reacting to pedestrian",
+      "risk_rationale": "Nearby vehicles may drift toward ego lane during unexpected yielding",
+      "objects_involved": [
+        "car",
+        "Pedestrian"
+      ],
+      "time_horizon_sec": 2.5
+    },
+    {
+      "risk_situation": "Occlusion from larger vehicles reduces pedestrian visibility",
+      "risk_rationale": "Truck/bus at mid-far range can hide additional pedestrians stepping into crosswalk",
+      "objects_involved": [
+        "truck",
+        "bus",
+        "car",
+        "CrossWalk"
+      ],
+      "time_horizon_sec": 2.8
+    },
+    {
+      "risk_situation": "Work-zone influence narrows usable lane near pedestrian area",
+      "risk_rationale": "Construction on right shoulder can reduce lateral margins; increases risk if pedestrians move unpredictably",
+      "objects_involved": [
+        "Construction",
+        "Pedestrian"
+      ],
+      "time_horizon_sec": 3.5
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Begin smooth, progressive deceleration and be prepared to stop before the crosswalk stop line while maintaining lane center",
+      "rationale": "Pedestrian in/near crosswalk at close range is highest-risk conflict",
+      "constraints": "Avoid harsh braking unless collision is imminent; keep steering steady; do not enter crosswalk unless it is fully clear"
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Explicitly yield to pedestrian and keep the crosswalk fully clear",
+      "rationale": "Right-of-way for pedestrians at marked crosswalks regardless of permissive signal",
+      "constraints": "Stop with a safe buffer before the crosswalk; wait until the pedestrian fully exits ego lane and adjacent conflict zones"
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Adjust ACC to increase time headway and lower set speed approaching the crosswalk",
+      "rationale": "Creates margin for possible lead-vehicle braking and pedestrian uncertainty",
+      "constraints": "Target gentle deceleration; maintain >3 s headway where feasible; do not accelerate until the crosswalk is verified clear"
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Enhance visual scanning for additional pedestrians and potential occlusions",
+      "rationale": "Truck/bus and roadside elements can hide late-entering pedestrians",
+      "constraints": "Use conservative creep speed if visibility is constrained; avoid steering maneuvers that reduce lane margin"
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Verify traffic signal state but prioritize pedestrian safety",
+      "rationale": "Low-confidence signal detections may be stale or changing",
+      "constraints": "Prepare for a safe stop on yellow/red; do not proceed on a permissive indication if the crosswalk is occupied"
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Maintain lane-centering and avoid the right edge near the work zone",
+      "rationale": "Construction on the right may narrow the shoulder and reduce lateral clearance to pedestrians",
+      "constraints": "No lane change unless a blockage is confirmed and a safe gap exists; keep stable lateral position"
+    },
+    {
+      "priority": 7,
+      "response_strategy": "Contingency: If pedestrian or vehicle encroaches suddenly, apply firm straight-line braking",
+      "rationale": "Minimizes collision risk without introducing lateral instability",
+      "constraints": "Avoid swerving; allow ABS/ESC to manage wheel slip; activate hazard lights only if heavy deceleration creates rear-end risk"
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Construction",
+      "risk": "safe",
+      "distance_hint": "close-right shoulder",
+      "depth_hint": "near (depth_norm 0.315)",
+      "risk_response_advice": "Keep lane-centered with a slight bias away from right edge; anticipate narrowed lateral clearance.",
+      "object_notes": "bbox=[592.1,227.7,95.1,219.7], conf=0.964; static zone equipment likely on shoulder."
+    },
+    {
+      "label": "PermissiveStraightandLeft",
+      "risk": "safe",
+      "distance_hint": "far overhead, ahead-right of center",
+      "depth_hint": "far (depth_norm 0.853)",
+      "risk_response_advice": "Treat as permissive only if crosswalk is clear; do not rely on permissive indication when pedestrians are present.",
+      "object_notes": "bbox=[420.6,120.4,12.1,16.7], conf=0.953; verify with other signals and right-of-way rules."
+    },
+    {
+      "label": "Pedestrian",
+      "risk": "danger",
+      "distance_hint": "close, ahead-right near crosswalk",
+      "depth_hint": "near (depth_norm 0.387)",
+      "risk_response_advice": "Yield and prepare to stop before the crosswalk; keep the crosswalk clear until fully vacated.",
+      "object_notes": "bbox=[423.9,227.7,52.0,165.0], conf=0.922; likely moving toward or within crosswalk."
+    },
+    {
+      "label": "TrafficStraightandLeft",
+      "risk": "safe",
+      "distance_hint": "far overhead, slightly right of center",
+      "depth_hint": "mid-far (depth_norm 0.772)",
+      "risk_response_advice": "Use as supplementary information only; prioritize pedestrian and crosswalk state.",
+      "object_notes": "bbox=[404.4,124.0,22.3,8.4], conf=0.56; low confidence—cross-check with environment."
+    },
+    {
+      "label": "TrafficStraightandLeft",
+      "risk": "safe",
+      "distance_hint": "far overhead, right of center",
+      "depth_hint": "far (depth_norm 0.882)",
+      "risk_response_advice": "Be prepared for a phase change; do not commit to the intersection if crosswalk is occupied.",
+      "object_notes": "bbox=[438.4,124.7,21.4,7.9], conf=0.551; low confidence signal reading."
+    },
+    {
+      "label": "CrossWalk",
+      "risk": "caution",
+      "distance_hint": "mid, centered ahead",
+      "depth_hint": "mid (depth_norm 0.771)",
+      "risk_response_advice": "Slow and be ready to stop before the near-side line; yield to any pedestrian present.",
+      "object_notes": "bbox=[296.9,216.8,107.4,8.8], conf=0.737; marked crossing spans ego lane."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid, ahead-right (possible lead/adjacent)",
+      "depth_hint": "mid (depth_norm 0.688)",
+      "risk_response_advice": "Increase following gap; anticipate braking for crosswalk/pedestrian.",
+      "object_notes": "bbox=[376.3,215.5,56.2,57.5], conf=0.841; monitor brake lights and lateral stability."
+    },
+    {
+      "label": "person",
+      "risk": "danger",
+      "distance_hint": "close, ahead-right near crosswalk",
+      "depth_hint": "near (depth_norm 0.386)",
+      "risk_response_advice": "Treat as pedestrian in conflict zone; yield and prepare to stop smoothly.",
+      "object_notes": "bbox=[422.2,227.2,48.5,154.5], conf=0.839; likely the same pedestrian instance; track for motion."
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "mid, far-right lane ahead",
+      "depth_hint": "mid (depth_norm 0.711)",
+      "risk_response_advice": "Maintain awareness; low interaction unless lane change from that vehicle occurs.",
+      "object_notes": "bbox=[540.6,222.1,73.7,50.7], conf=0.654; watch for unexpected merges."
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "mid, ahead-left",
+      "depth_hint": "far (depth_norm 0.799)",
+      "risk_response_advice": "Monitor but no immediate action; maintain lane and spacing.",
+      "object_notes": "bbox=[260.5,202.8,27.1,21.0], conf=0.542; may be in adjacent lane."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid, near center",
+      "depth_hint": "far (depth_norm 0.814)",
+      "risk_response_advice": "Keep time headway; anticipate possible slowing near crosswalk.",
+      "object_notes": "bbox=[335.6,200.0,37.0,24.6], conf=0.536; moderate uncertainty."
+    },
+    {
+      "label": "truck",
+      "risk": "safe",
+      "distance_hint": "mid, ahead-left",
+      "depth_hint": "far (depth_norm 0.808)",
+      "risk_response_advice": "Account for sightline occlusion; avoid passing maneuvers near crosswalk.",
+      "object_notes": "bbox=[294.6,198.6,43.6,25.8], conf=0.398; may hide pedestrians."
+    },
+    {
+      "label": "bus",
+      "risk": "safe",
+      "distance_hint": "far, near center-right",
+      "depth_hint": "far (depth_norm 0.847)",
+      "risk_response_advice": "Maintain separation; buses can mask pedestrians and stop abruptly.",
+      "object_notes": "bbox=[343.8,182.7,33.2,23.0], conf=0.31; low confidence detection."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid, ahead-left",
+      "depth_hint": "far (depth_norm 0.808)",
+      "risk_response_advice": "Maintain buffer; be ready for unexpected braking or lane changes.",
+      "object_notes": "bbox=[297.4,198.5,39.2,25.7], conf=0.3; uncertain classification."
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "mid, far-right",
+      "depth_hint": "mid (depth_norm 0.713)",
+      "risk_response_advice": "Track but no immediate action; low interaction likelihood.",
+      "object_notes": "bbox=[534.9,225.5,62.7,32.4], conf=0.277; low-confidence detection."
+    },
+    {
+      "label": "person",
+      "risk": "safe",
+      "distance_hint": "far-left sidewalk/edge",
+      "depth_hint": "far (depth_norm 0.781)",
+      "risk_response_advice": "Monitor for sudden curb entry; no braking needed if they remain off the roadway.",
+      "object_notes": "bbox=[139.2,209.4,8.1,19.2], conf=0.252; low-confidence small object."
+    }
+  ]
+}

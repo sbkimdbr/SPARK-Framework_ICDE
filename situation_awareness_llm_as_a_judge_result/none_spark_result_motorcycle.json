@@ -1,0 +1,191 @@
+{
+  "overall_risk_level": "caution",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Left-side motorcycle encroachment or lane-split near our lane",
+      "risk_rationale": "Motorcycle with direction_hint left-near and size_hint large (bbox [151.7,278.1,71.1,121.9], high confidence) indicates very close lateral presence; a second motorcycle detection left-near medium reinforces possible lane-splitting.",
+      "objects_involved": [
+        "Motorcycle:left-near:large@[151.7,278.1,71.1,121.9]",
+        "motorcycle:left-near:medium@[152.9,295.8,65.9,84.1]"
+      ],
+      "time_horizon_sec": 0.5
+    },
+    {
+      "risk_situation": "Possible pedestrian emergence from left roadside",
+      "risk_rationale": "person detected left-near (small bbox [157.0,242.1,27.1,40.4], low confidence) could step into the lane with little warning; near lateral position shortens reaction time.",
+      "objects_involved": [
+        "person:left-near:small@[157.0,242.1,27.1,40.4]"
+      ],
+      "time_horizon_sec": 0.7
+    },
+    {
+      "risk_situation": "Close left vehicle narrowing lateral gap with motorcycle",
+      "risk_rationale": "car left-near with size_hint large (bbox [92.1,255.7,124.9,98.5]) plus motorcycle left-near large increases risk of a squeeze if either drifts.",
+      "objects_involved": [
+        "car:left-near:large@[92.1,255.7,124.9,98.5]",
+        "Motorcycle:left-near:large@[151.7,278.1,71.1,121.9]"
+      ],
+      "time_horizon_sec": 0.9
+    },
+    {
+      "risk_situation": "Lead-vehicle cluster ahead may reduce headway or brake",
+      "risk_rationale": "Multiple cars front-mid small (e.g., bboxes [326.5,225.2,18.3,16.9], [303.6,224.9,16.1,13.4], [327.2,226.2,17.6,14.4]) indicate vehicles ahead at moderate distance; potential for speed changes.",
+      "objects_involved": [
+        "Car:front-mid:small@[326.5,225.2,18.3,16.9]",
+        "car:front-mid:small@[303.6,224.9,16.1,13.4]",
+        "car:front-mid:small@[327.2,226.2,17.6,14.4]"
+      ],
+      "time_horizon_sec": 1.5
+    },
+    {
+      "risk_situation": "Vehicle ahead-left may merge into our lane",
+      "risk_rationale": "Car left-mid small (bboxes [286.0,232.2,31.0,21.4] and [286.2,234.5,29.4,18.1]) suggests a vehicle slightly ahead in the adjacent lane that could drift right.",
+      "objects_involved": [
+        "Car:left-mid:small@[286.0,232.2,31.0,21.4]",
+        "car:left-mid:small@[286.2,234.5,29.4,18.1]"
+      ],
+      "time_horizon_sec": 1.8
+    },
+    {
+      "risk_situation": "Vehicle to the right may enter our lane",
+      "risk_rationale": "car right-mid small (bbox [420.3,235.5,16.1,14.2]) indicates a moderate-distance right-side vehicle with potential to merge left.",
+      "objects_involved": [
+        "car:right-mid:small@[420.3,235.5,16.1,14.2]"
+      ],
+      "time_horizon_sec": 2.5
+    },
+    {
+      "risk_situation": "Upcoming right-turn restriction; avoid planning a right turn",
+      "risk_rationale": "ProhibitedRightturn right-mid small (bbox [400.7,183.9,17.1,18.4]) and NoRightTurn front-near small (bbox [331.0,257.6,29.6,10.3]) indicate no-right-turn; not a collision risk but relevant to route decisions.",
+      "objects_involved": [
+        "ProhibitedRightturn:right-mid:small@[400.7,183.9,17.1,18.4]",
+        "NoRightTurn:front-near:small@[331.0,257.6,29.6,10.3]"
+      ],
+      "time_horizon_sec": 4.0
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Hold firm lane-centering with a slight in-lane right bias to maximize gap to left-near objects; keep steering smooth.",
+      "rationale": "Immediate lateral proximity from Motorcycle left-near large and car left-near large indicates high side-contact risk.",
+      "constraints": "No lane change; avoid abrupt steering; maintain continuous small corrections only."
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Apply gentle ACC-style deceleration to open longitudinal headway to the front-mid vehicle cluster.",
+      "rationale": "Multiple cars ahead (front-mid, small) suggest potential speed variation; increasing time gap lowers braking demand.",
+      "constraints": "Smooth braking only; avoid hard decel unless a collision becomes imminent."
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Heighten monitoring of the left edge and cover the brake for a potential pedestrian emergence.",
+      "rationale": "person left-near small, even at lower confidence, can quickly enter our path due to near proximity.",
+      "constraints": "Do not swerve; maintain lane; only increase brake pressure if the object moves toward the lane."
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Anticipate side merges from left-mid and right-mid vehicles; keep speed steady and leave space.",
+      "rationale": "Cars detected left-mid and right-mid small may drift into our lane as relative positions change.",
+      "constraints": "No lateral maneuvers; minor speed trimming only to avoid being alongside during a merge."
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Respect detected right-turn prohibitions by maintaining a straight path and not initiating a right turn.",
+      "rationale": "ProhibitedRightturn and NoRightTurn signs detected; complying avoids last-moment path changes.",
+      "constraints": "Do not plan or signal a right turn; continue lane-keeping."
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Fuse overlapping detections conservatively and maintain extra buffer.",
+      "rationale": "Duplicate car/motorcycle detections with similar bboxes (e.g., Car and car at front-mid/left-mid, Motorcycle and motorcycle left-near) indicate uncertainty.",
+      "constraints": "Assume objects are present; do not accelerate toward them; keep all actions smooth."
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Motorcycle",
+      "risk": "danger",
+      "distance_hint": "near",
+      "depth_hint": "left lateral",
+      "risk_response_advice": "Maintain lane with slight right in-lane offset, keep steady speed or gently decelerate to increase space; avoid moving left."
+    },
+    {
+      "label": "ProhibitedRightturn",
+      "risk": "safe",
+      "distance_hint": "mid",
+      "depth_hint": "right lateral",
+      "risk_response_advice": "Do not plan a right turn; continue straight with lane-keeping."
+    },
+    {
+      "label": "Car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "ahead-left",
+      "risk_response_advice": "Expect potential merge from ahead-left; hold lane and avoid accelerating into its blind spot."
+    },
+    {
+      "label": "NoRightTurn",
+      "risk": "safe",
+      "distance_hint": "near",
+      "depth_hint": "ahead",
+      "risk_response_advice": "Avoid right-turn intent; no immediate collision risk—maintain course."
+    },
+    {
+      "label": "Car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "ahead",
+      "risk_response_advice": "Increase following gap smoothly; be ready for speed changes from vehicles ahead."
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "near",
+      "depth_hint": "left lateral",
+      "risk_response_advice": "Keep a stable rightward in-lane position and avoid side-by-side overlap; gentle speed reduction if gap narrows."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "ahead-left",
+      "risk_response_advice": "Monitor for merge; maintain steady speed and do not drift left."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "ahead",
+      "risk_response_advice": "Treat as part of the lead-vehicle cluster; keep smooth headway control."
+    },
+    {
+      "label": "motorcycle",
+      "risk": "caution",
+      "distance_hint": "near",
+      "depth_hint": "left lateral",
+      "risk_response_advice": "Assume a close rider; avoid lateral movements left and keep speed changes gradual."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "ahead",
+      "risk_response_advice": "Maintain ACC-style following; avoid accelerations that reduce buffer."
+    },
+    {
+      "label": "person",
+      "risk": "caution",
+      "distance_hint": "near",
+      "depth_hint": "left lateral",
+      "risk_response_advice": "Prepare to brake if motion toward lane is detected; do not swerve."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "right lateral",
+      "risk_response_advice": "Expect possible left merge; avoid driving parallel in its blind spot and keep lane."
+    }
+  ]
+}

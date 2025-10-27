@@ -1,0 +1,197 @@
+{
+  "overall_risk_level": "caution",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Lead truck brakes or slows unexpectedly",
+      "risk_rationale": "Very close headway to a heavy vehicle directly ahead limits stopping margin and sight distance",
+      "objects_involved": [
+        "Truck (center-ahead, depth_norm≈0.256)",
+        "truck (center-ahead, depth_norm≈0.235, possible duplicate)"
+      ],
+      "time_horizon_sec": 1.5
+    },
+    {
+      "risk_situation": "Right-front car performs a late cut-in into ego lane",
+      "risk_rationale": "Adjacent-lane vehicle at close range on the right with partial overlap could drift or merge under speed differential",
+      "objects_involved": [
+        "car (right-front, depth_norm≈0.446, bbox x≈581)"
+      ],
+      "time_horizon_sec": 2.0
+    },
+    {
+      "risk_situation": "Accordion (platoon) braking in traffic ahead",
+      "risk_rationale": "Multiple vehicles ahead at mid distance increase probability of ripple braking even without direct visibility past the truck",
+      "objects_involved": [
+        "car cluster ahead (depth_norm≈0.57–0.74)",
+        "lead truck"
+      ],
+      "time_horizon_sec": 2.8
+    },
+    {
+      "risk_situation": "Turning traffic near upcoming intersection/UT-turn zone causes lane slowdowns",
+      "risk_rationale": "Signs indicate permissive U-turn and left/U-turn; downstream traffic may slow or block lanes unpredictably",
+      "objects_involved": [
+        "PermissiveUTurn sign",
+        "LeftandUturn sign",
+        "vehicles ahead"
+      ],
+      "time_horizon_sec": 4.0
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Increase following gap to the lead truck using gentle throttle release and light braking; set ACC to maximum headway and match the truck’s speed",
+      "rationale": "Very close lead vehicle reduces stopping margin; expanding time gap lowers rear-end collision risk",
+      "constraints": "Maintain lane; avoid sharp inputs; limit deceleration to smooth levels; continuously verify mirrors and rear gap while slowing"
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Hold firm lane-centering and monitor the right-front vehicle for cut-in; be prepared to smoothly reduce speed to create a buffer",
+      "rationale": "Adjacent vehicle at close range could encroach; steady lane-keeping and a small speed reduction discourages unsafe merges",
+      "constraints": "Do not change lanes; avoid steering toward the adjacent vehicle; keep a predictable path and speed"
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Anticipate downstream slowdowns near the turn/UT-turn zone; slightly lower cruising speed below the limit and increase visual scanning distance",
+      "rationale": "Intersection-related maneuvers can cause sudden deceleration or partial lane blockage ahead",
+      "constraints": "Yield to turning traffic per local rules; avoid accelerating into areas with limited sight distance; keep deceleration gradual"
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Maintain visibility and predictability around the truck’s blind spots; avoid closing in after decelerations",
+      "rationale": "Heavy vehicles have larger blind spots; consistent spacing reduces surprise interactions",
+      "constraints": "No unnecessary overtakes; keep DRLs/headlights on if required; maintain steady headway"
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Truck",
+      "risk": "caution",
+      "distance_hint": "Very close headway; likely <2 s",
+      "depth_hint": "depth_norm 0.256 (close)",
+      "risk_response_advice": "Treat as primary lead vehicle; use ACC with maximum time gap and be ready for smooth braking; do not accelerate to close the gap",
+      "object_notes": "Large central bounding box suggests directly ahead; heavy vehicle with limited visibility and long stopping distance"
+    },
+    {
+      "label": "PermissiveUTurn",
+      "risk": "safe",
+      "distance_hint": "Far; advisory applies to road segment ahead",
+      "depth_hint": "depth_norm 0.855 (far)",
+      "risk_response_advice": "Expect vehicles to perform U-turns; increase anticipation for lane slowdowns and gaps forming ahead",
+      "object_notes": "Traffic sign; not a direct obstacle but changes behavior of surrounding traffic"
+    },
+    {
+      "label": "LeftandUturn",
+      "risk": "safe",
+      "distance_hint": "Mid distance context",
+      "depth_hint": "depth_norm 0.655 (mid)",
+      "risk_response_advice": "Prepare for left-turning and U-turning vehicles; maintain extra spacing and avoid overtaking near the zone",
+      "object_notes": "Indicates complex maneuvers ahead; expect unexpected stops"
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "Close; right-front overlap",
+      "depth_hint": "depth_norm 0.446 (close-mid)",
+      "risk_response_advice": "Monitor for late merge; hold lane center and allow a small speed buffer to deter unsafe cut-in; avoid matching acceleration",
+      "object_notes": "Bounding box far right (x≈581) suggests adjacent right lane or shoulder; watch for drift"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Mid distance ahead-right",
+      "depth_hint": "depth_norm 0.625 (mid)",
+      "risk_response_advice": "Track with ACC sensors; no action beyond monitoring; maintain steady lateral position",
+      "object_notes": "Likely in right lane ahead; low immediate conflict"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Mid-far ahead-left",
+      "depth_hint": "depth_norm 0.686 (mid)",
+      "risk_response_advice": "Maintain awareness; no speed change required",
+      "object_notes": "Far left edge; minimal interaction"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Far ahead",
+      "depth_hint": "depth_norm 0.751 (far)",
+      "risk_response_advice": "No immediate action; continue monitoring",
+      "object_notes": "Small box and far depth indicate low urgency"
+    },
+    {
+      "label": "truck",
+      "risk": "caution",
+      "distance_hint": "Very close headway; likely <2 s",
+      "depth_hint": "depth_norm 0.235 (very close)",
+      "risk_response_advice": "Assume same lead vehicle as the other truck detection; prioritize gap increase and smooth braking readiness",
+      "object_notes": "Possible duplicate of lead truck detection due to similar position and size"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Mid distance ahead",
+      "depth_hint": "depth_norm 0.694 (mid)",
+      "risk_response_advice": "Maintain current speed with ACC; watch for ripple braking",
+      "object_notes": "Part of traffic platoon behind the lead truck"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Far ahead",
+      "depth_hint": "depth_norm 0.793 (far)",
+      "risk_response_advice": "No immediate action; situational awareness only",
+      "object_notes": "Low interaction likelihood"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Mid distance ahead-right",
+      "depth_hint": "depth_norm 0.713 (mid)",
+      "risk_response_advice": "Maintain buffer; prepare for minor speed changes if traffic compresses",
+      "object_notes": "In adjacent/right-forward area; monitor spacing"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Mid-far ahead",
+      "depth_hint": "depth_norm 0.738 (mid-far)",
+      "risk_response_advice": "Continue monitoring without speed change",
+      "object_notes": "Small footprint; low immediate risk"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Mid distance ahead-right",
+      "depth_hint": "depth_norm 0.578 (mid)",
+      "risk_response_advice": "Maintain steady speed; be ready for gentle deceleration if gap closes",
+      "object_notes": "Right side of lane field; potential part of platoon dynamics"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Mid distance ahead-right",
+      "depth_hint": "depth_norm 0.646 (mid)",
+      "risk_response_advice": "No lane change; hold center and monitor",
+      "object_notes": "Compact object; unlikely to interact immediately"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Far ahead",
+      "depth_hint": "depth_norm 0.785 (far)",
+      "risk_response_advice": "Awareness only",
+      "object_notes": "Distant traffic; no immediate effect"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "Mid-far ahead",
+      "depth_hint": "depth_norm 0.744 (mid-far)",
+      "risk_response_advice": "Maintain course and speed; continue scan",
+      "object_notes": "Part of broader traffic flow ahead"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "overall_risk_level": "danger",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Short-TTC rear-end risk with close motorcycle ahead-left in ego lane",
+      "risk_rationale": "Motorcycle detected very close (low depth_norm ~0.30–0.32) near lane center/left; small speed differential could quickly collapse headway.",
+      "objects_involved": [
+        "Motorcycle (danger, depth_norm 0.323)",
+        "motorcycle (danger, depth_norm 0.301)"
+      ],
+      "time_horizon_sec": 1.5
+    },
+    {
+      "risk_situation": "Lead-vehicle deceleration propagating to ego",
+      "risk_rationale": "Multiple cars ahead (caution, depth_norm ~0.80–0.86) could slow; ego must be ready to extend following gap without harsh braking.",
+      "objects_involved": [
+        "Car (caution, depth_norm 0.812)",
+        "Car (caution, depth_norm 0.856)",
+        "car (caution, depth_norm 0.805)",
+        "car (caution, depth_norm 0.851)",
+        "car (caution, depth_norm 0.855)"
+      ],
+      "time_horizon_sec": 2.3
+    },
+    {
+      "risk_situation": "Adjacent-left vehicle proximity reduces lateral buffer to motorcycle",
+      "risk_rationale": "Close left-side car (safe, depth_norm 0.341) may constrain lateral clearance if motorcycle wobbles or shifts; requires strict lane-centering.",
+      "objects_involved": [
+        "car (safe, depth_norm 0.341)",
+        "Motorcycle (danger, depth_norm 0.323)"
+      ],
+      "time_horizon_sec": 2.8
+    },
+    {
+      "risk_situation": "Illegal or unsafe right turn attempt against posted signs",
+      "risk_rationale": "Right-turn prohibitions ahead (NoRightTurn/ProhibitedRightturn) require route compliance; attempting turn could conflict with cross traffic.",
+      "objects_involved": [
+        "NoRightTurn (caution, depth_norm ~0.69) x2",
+        "ProhibitedRightturn (safe, depth_norm 0.744)"
+      ],
+      "time_horizon_sec": 3.2
+    },
+    {
+      "risk_situation": "Pedestrian edge-case entry from roadside",
+      "risk_rationale": "Person detected mid distance (safe, depth_norm 0.513); potential step-off warrants speed moderation and readiness to yield.",
+      "objects_involved": [
+        "person (safe, depth_norm 0.513)"
+      ],
+      "time_horizon_sec": 3.6
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Begin gentle deceleration via ACC to open time headway to ≥3–4 s to the motorcycle; target smooth braking (≤1.5 m/s^2) and no throttle surge.",
+      "rationale": "Closest hazard is the motorcycle ahead-left with short TTC; increasing gap reduces rear-end risk without abrupt maneuvers.",
+      "constraints": "Maintain lane; avoid steering changes; keep jerk low (≤2.0 m/s^3); do not exceed posted speed."
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Hold precise lane-centering and steady lateral position to preserve buffer between the motorcycle and the close left-side car.",
+      "rationale": "Tight lateral environment; small steering inputs could reduce clearance and spook the rider.",
+      "constraints": "No lane departures; minimal steering corrections only; maintain consistent lateral offset."
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Set ACC to a conservative following profile for the vehicle cluster ahead; anticipate gradual speed reductions.",
+      "rationale": "Multiple vehicles ahead marked caution; early, smooth speed adaptation prevents harsh braking.",
+      "constraints": "Cap deceleration ≤1.5 m/s^2; avoid tailgating; keep headway ≥2.5–3 s even at low speeds."
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Enforce right-turn prohibition in planning; suppress right-turn lane selection and re-route if navigation requests a right turn.",
+      "rationale": "Both NoRightTurn and ProhibitedRightturn signs indicate no right turn ahead.",
+      "constraints": "Do not signal or drift right; remain in current lane unless required for safety."
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Increase pedestrian scanning near curb/sidewalk; be prepared to smoothly reduce speed if the person approaches the roadway.",
+      "rationale": "Mid-distance pedestrian could step off unexpectedly.",
+      "constraints": "No horn or abrupt braking unless pedestrian encroaches; keep deceleration smooth."
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Validate low-confidence and duplicate detections before acting; use multi-frame confirmation for distant cars and duplicate signs.",
+      "rationale": "Several objects have low confidence or duplicates; prevents unnecessary maneuvers.",
+      "constraints": "Maintain current course and speed trend while confirming; continue conservative headway."
+    },
+    {
+      "priority": 7,
+      "response_strategy": "Contingency: if TTC to the motorcycle drops below ~1.0 s, escalate to firm controlled braking and full-stop readiness.",
+      "rationale": "Collision avoidance requires decisive braking if the rider slows abruptly.",
+      "constraints": "Keep braking linear; activate hazard lights only if rapid deceleration is required; avoid swerving."
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Motorcycle",
+      "risk": "danger",
+      "distance_hint": "left-of-center; very close; moderate lateral offset (~139 px)",
+      "depth_hint": "near (depth_norm 0.323)",
+      "risk_response_advice": "Yield space; increase time headway; avoid overtaking; expect variable speed/lateral wobble; prepare for smooth braking.",
+      "object_notes": "Primary rider of concern; likely in or near ego lane."
+    },
+    {
+      "label": "ProhibitedRightturn",
+      "risk": "safe",
+      "distance_hint": "right side; far",
+      "depth_hint": "far (depth_norm 0.744)",
+      "risk_response_advice": "Do not plan or signal a right turn; ensure routing complies.",
+      "object_notes": "Regulatory sign reinforcing no right turn ahead."
+    },
+    {
+      "label": "Car",
+      "risk": "caution",
+      "distance_hint": "near center; far ahead",
+      "depth_hint": "far (depth_norm 0.812)",
+      "risk_response_advice": "Track as potential lead vehicle; allow generous following distance; anticipate gentle slowdowns.",
+      "object_notes": "Part of forward traffic flow; maintain ACC tracking."
+    },
+    {
+      "label": "NoRightTurn",
+      "risk": "caution",
+      "distance_hint": "right-of-center; mid-far",
+      "depth_hint": "mid-far (depth_norm 0.690)",
+      "risk_response_advice": "Suppress right-turn behavior; keep lane and prepare for straight-through.",
+      "object_notes": "Signage indicates right turns prohibited; duplicate exists."
+    },
+    {
+      "label": "Car",
+      "risk": "caution",
+      "distance_hint": "right-of-center; far",
+      "depth_hint": "far (depth_norm 0.856)",
+      "risk_response_advice": "Monitor but no immediate action; keep ACC responsive.",
+      "object_notes": "Small distant vehicle; unlikely to affect near-term TTC."
+    },
+    {
+      "label": "NoRightTurn",
+      "risk": "caution",
+      "distance_hint": "right-of-center; mid-far",
+      "depth_hint": "mid-far (depth_norm 0.689)",
+      "risk_response_advice": "Same as other NoRightTurn sign; treat as confirmation.",
+      "object_notes": "Duplicate detection; use as additional confidence in rule."
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "left-of-center; very close; large bbox",
+      "depth_hint": "near (depth_norm 0.341)",
+      "risk_response_advice": "Maintain strong lane-centering; avoid lateral drift; do not attempt to pass within tight lateral clearance.",
+      "object_notes": "Likely adjacent-left lane or parked; keep buffer."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "near center; far",
+      "depth_hint": "far (depth_norm 0.805)",
+      "risk_response_advice": "Track as part of forward cluster; gentle speed matching via ACC.",
+      "object_notes": "Possible duplicate of another distant car."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "right-of-center; far",
+      "depth_hint": "far (depth_norm 0.851)",
+      "risk_response_advice": "Monitor; no immediate action needed.",
+      "object_notes": "Distant small vehicle ahead-right."
+    },
+    {
+      "label": "motorcycle",
+      "risk": "danger",
+      "distance_hint": "left-of-center; very close",
+      "depth_hint": "near (depth_norm 0.301)",
+      "risk_response_advice": "Treat as same rider as higher-confidence detection; prioritize gap creation and smooth braking readiness.",
+      "object_notes": "Likely duplicate of primary motorcycle; confidence lower."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "near center; far",
+      "depth_hint": "far (depth_norm 0.855)",
+      "risk_response_advice": "Maintain ACC vigilance; expect possible slowdowns.",
+      "object_notes": "Small, distant vehicle ahead."
+    },
+    {
+      "label": "person",
+      "risk": "safe",
+      "distance_hint": "left-of-center; mid distance",
+      "depth_hint": "mid (depth_norm 0.513)",
+      "risk_response_advice": "Heighten pedestrian monitoring; be ready to gently reduce speed if movement toward roadway is detected.",
+      "object_notes": "No immediate encroachment observed; treat conservatively."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "right-of-center; mid distance",
+      "depth_hint": "mid (depth_norm 0.668)",
+      "risk_response_advice": "Low-confidence; confirm over multiple frames before acting; keep general awareness.",
+      "object_notes": "Uncertain detection (confidence 0.254); avoid overreaction."
+    }
+  ]
+}

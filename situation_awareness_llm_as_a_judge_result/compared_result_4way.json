@@ -1,0 +1,302 @@
+{
+  "weights": {
+    "faithfulness": 1.5,
+    "specificity": 2.0,
+    "causality": 1.5,
+    "completeness": 1.0,
+    "actionability": 1.2,
+    "clarity": 0.8,
+    "consistency": 1.0,
+    "uncertainty": 0.7
+  },
+  "pairwise": [
+    {
+      "A_name": "none_spark",
+      "B_name": "depth_only",
+      "scores": {
+        "A": {
+          "faithfulness": 4.6,
+          "specificity": 4.2,
+          "causality": 4.2,
+          "completeness": 4.6,
+          "actionability": 4.0,
+          "clarity": 4.2,
+          "consistency": 4.1,
+          "uncertainty": 4.7,
+          "overall": 86.1
+        },
+        "B": {
+          "faithfulness": 4.3,
+          "specificity": 4.8,
+          "causality": 4.7,
+          "completeness": 4.3,
+          "actionability": 4.8,
+          "clarity": 4.6,
+          "consistency": 4.6,
+          "uncertainty": 4.4,
+          "overall": 91.8
+        }
+      },
+      "winner": "B",
+      "rationale": "B is more concrete and actionable with explicit thresholds (deceleration, headway, lateral offsets, speed caps) and clear causal triggers (e.g., TTC-based escalation). Its structure is consistent across scenarios, strategies, and object guides. A is strong in grounding to detections (bboxes) and uncertainty handling, but offers fewer operational parameters and slightly less causal conditionality.",
+      "examples": [
+        "A: \"Apply gentle ACC-style deceleration\" vs B: \"Use mild deceleration ≤1.5 m/s^2; increase ACC gap to ≥3.0 s; escalate up to 3.0 m/s^2 only if TTC <1.5 s\"",
+        "A: \"Hold firm lane-centering with a slight in-lane right bias\" vs B: \"Maintain lane-keeping... lateral adjustment ≤0.2 m; do not cross lane markings\"",
+        "A: \"Fuse overlapping detections conservatively\" vs B: \"Lower confidence duplicate... handle conservatively as a single nearby PTW\"",
+        "A: Lists bboxes for cars ahead but generic headway advice vs B: Adds time headway targets and speed cap (reduce by 5–10 km/h) to mitigate cut-in/dooring"
+      ]
+    },
+    {
+      "A_name": "none_spark",
+      "B_name": "distance_only",
+      "scores": {
+        "A": {
+          "faithfulness": 4.5,
+          "specificity": 4.5,
+          "causality": 4.5,
+          "completeness": 4.5,
+          "actionability": 4.5,
+          "clarity": 4.5,
+          "consistency": 4.2,
+          "uncertainty": 4.3,
+          "overall": 89.1
+        },
+        "B": {
+          "faithfulness": 2.5,
+          "specificity": 4.0,
+          "causality": 3.5,
+          "completeness": 4.0,
+          "actionability": 3.0,
+          "clarity": 3.5,
+          "consistency": 2.7,
+          "uncertainty": 3.8,
+          "overall": 67.5
+        }
+      },
+      "winner": "A",
+      "rationale": "A is more concrete and structured, ties risks directly to the listed detections with coherent time horizons, and prescribes precise, non-conflicting actions (e.g., slight right in-lane bias). B injects inconsistent numeric hints (px values that don’t match bboxes), misinterprets size–distance relations, labels regulatory signs as “danger,” and gives contradictory lane-position advice, reducing faithfulness, causality, and actionability.",
+      "examples": [
+        "A: “Hold firm lane-centering with a slight in-lane right bias to maximize gap to left-near objects.” vs B: “Hold steady lane position and avoid edging right; give extra lateral buffer to front-left motorcycle.”",
+        "A: “size_hint large (bbox …) indicates very close lateral presence.” vs B: “small bbox indicating proximity.”",
+        "A: “NoRightTurn … risk: safe” vs B: “NoRightTurn … risk: danger.”",
+        "A: references bbox [286.0,232.2,31.0,21.4] as left-mid/small; B: calls same car “near (≈108 px)” with that small bbox."
+      ]
+    },
+    {
+      "A_name": "none_spark",
+      "B_name": "spark",
+      "scores": {
+        "A": {
+          "faithfulness": 5,
+          "specificity": 4,
+          "causality": 4,
+          "completeness": 4,
+          "actionability": 4,
+          "clarity": 5,
+          "consistency": 4,
+          "uncertainty": 4,
+          "overall": 84.7
+        },
+        "B": {
+          "faithfulness": 4,
+          "specificity": 5,
+          "causality": 5,
+          "completeness": 5,
+          "actionability": 5,
+          "clarity": 4,
+          "consistency": 3,
+          "uncertainty": 5,
+          "overall": 91.1
+        }
+      },
+      "winner": "B",
+      "rationale": "B is more concrete and actionable: it provides numeric headway, TTC triggers, deceleration/jerk limits, and depth_norms, and includes a contingency plan. Its causal links (TTC-driven braking, merge-lateral buffer logic) are explicit. A is clear and well-structured with bboxes and prioritized strategies, but is less quantitative and slightly less complete. B has a minor consistency issue (labeling a very-close left car as 'safe'), but overall delivers stronger specificity, causality, and actionability.",
+      "examples": [
+        "A: \"Hold firm lane-centering with a slight in-lane right bias...\" vs B: \"Begin gentle deceleration... headway ≥3–4 s... braking ≤1.5 m/s^2; jerk ≤2.0 m/s^3.\"",
+        "A cites bboxes/time horizons (e.g., \"bbox [151.7,278.1,...], time_horizon_sec 0.5\") vs B uses depth_norm/TTC thresholds (\"depth_norm 0.301–0.323\", \"if TTC < ~1.0 s, escalate to firm braking\").",
+        "A: \"car left-near... increases risk of a squeeze\" (risk labeled 'danger') vs B: \"Close left-side car (safe, depth_norm 0.341)\" while treating it as constraining—label inconsistency."
+      ]
+    },
+    {
+      "A_name": "depth_only",
+      "B_name": "distance_only",
+      "scores": {
+        "A": {
+          "faithfulness": 4.6,
+          "specificity": 4.7,
+          "causality": 4.4,
+          "completeness": 4.2,
+          "actionability": 4.6,
+          "clarity": 4.5,
+          "consistency": 4.6,
+          "uncertainty": 4.2,
+          "overall": 90.2
+        },
+        "B": {
+          "faithfulness": 2.8,
+          "specificity": 3.8,
+          "causality": 3.0,
+          "completeness": 4.0,
+          "actionability": 3.6,
+          "clarity": 3.4,
+          "consistency": 2.6,
+          "uncertainty": 3.4,
+          "overall": 66.6
+        }
+      },
+      "winner": "A",
+      "rationale": "A is more structured and internally consistent, with clear causal links from risks to tactics and actionable numeric constraints (headway, decel, lateral offset, speed caps). B provides many pixel/bbox details but applies them inconsistently (small bbox ≈ near; 84 px labeled ‘very near’ while 163 px is ‘mid-range’) and includes contradictory guidance (avoid edging right while claiming to increase buffer to a left-side motorcycle). A manages duplicates and uncertainty explicitly and assigns proportionate risk to regulatory signs, while B inflates risk (signs marked “danger”) and duplicates as separate high-risk objects.",
+      "examples": [
+        "A: \"Use mild deceleration ≤1.5 m/s^2; increase ACC gap to ≥3.0 s\" vs B: \"limit deceleration to comfortable levels\"",
+        "A: \"Maintain lane-keeping with a slight right-of-center buffer\" vs B: \"avoid edging right; give extra lateral buffer to front-left motorcycle\"",
+        "A: \"depth_norm ≈ 0.323 (very near)\" vs B: \"small bbox indicating proximity\"",
+        "A: \"Treat as same PTW cluster\" vs B: duplicates labeled \"danger\" as separate near cars",
+        "A: \"NoRightTurn… risk: safe\" vs B: \"NoRightTurn… risk: danger; very near (≈84 px)\""
+      ]
+    },
+    {
+      "A_name": "depth_only",
+      "B_name": "spark",
+      "scores": {
+        "A": {
+          "faithfulness": 4,
+          "specificity": 4,
+          "causality": 4,
+          "completeness": 4,
+          "actionability": 4,
+          "clarity": 4,
+          "consistency": 5,
+          "uncertainty": 4,
+          "overall": 82.1
+        },
+        "B": {
+          "faithfulness": 5,
+          "specificity": 5,
+          "causality": 5,
+          "completeness": 5,
+          "actionability": 5,
+          "clarity": 5,
+          "consistency": 4,
+          "uncertainty": 5,
+          "overall": 97.9
+        }
+      },
+      "winner": "B",
+      "rationale": "B is more concrete and actionable with explicit TTC/jerk thresholds, larger headway targets, and a contingency trigger. It shows stronger causal links from detection to maneuvering and systematically manages uncertainty (duplicate/low-confidence handling). A is solid but slightly less specific and conservative and offers fewer explicit triggers.",
+      "examples": [
+        "A: \"Use mild deceleration ≤1.5 m/s^2; increase ACC gap to ≥3.0 s; escalate up to 3.0 m/s^2 only if TTC <1.5 s.\" vs B: \"Open time headway to ≥3–4 s; keep jerk ≤2.0 m/s^3; contingency: if TTC < ~1.0 s, escalate to firm controlled braking.\"",
+        "A: \"Maintain lane-keeping with a slight right-of-center buffer within lane (lateral adjustment ≤0.2 m).\" vs B: \"Hold precise lane-centering; minimal steering; preserve buffer between motorcycle and close left-side car.\"",
+        "A: \"Treat as same PTW cluster…\" (duplicate noted) vs B: \"Validate low-confidence and duplicate detections before acting; multi-frame confirmation.\"",
+        "A signage: \"Honor no-right-turn signage in route and signal planning.\" vs B signage: \"Enforce right-turn prohibition; suppress right-turn lane selection and re-route if navigation requests a right turn.\"",
+        "Uncertainty: A: \"High confidence (0.929)\" on motorcycle. vs B: \"Uncertain detection (confidence 0.254)… use as low-confidence; avoid overreaction.\""
+      ]
+    },
+    {
+      "A_name": "distance_only",
+      "B_name": "spark",
+      "scores": {
+        "A": {
+          "faithfulness": 2,
+          "specificity": 3,
+          "causality": 4,
+          "completeness": 4,
+          "actionability": 3,
+          "clarity": 4,
+          "consistency": 3,
+          "uncertainty": 3,
+          "overall": 63.7
+        },
+        "B": {
+          "faithfulness": 4,
+          "specificity": 5,
+          "causality": 5,
+          "completeness": 5,
+          "actionability": 5,
+          "clarity": 5,
+          "consistency": 5,
+          "uncertainty": 5,
+          "overall": 96.9
+        }
+      },
+      "winner": "B",
+      "rationale": "B is more concrete and operational: it provides precise numeric thresholds (headway, decel, jerk, TTC), explicit contingencies, and a validation step for low-confidence detections. Its object depth_norm is used consistently across scenarios and guidance, yielding clear causal chains and actionable plans. A is structured but mixes distance cues (px size vs proximity), labels some low-confidence items as high risk, and gives fewer quantitative constraints, reducing internal consistency and actionability.",
+      "examples": [
+        "Specificity/actionability — A: \"Increase ACC set speed and increase time gap\" vs B: \"open time headway to ≥3–4 s; target ≤1.5 m/s^2 and ≤2.0 m/s^3\"",
+        "Causality/contingency — A: \"prepare gentle braking\" vs B: \"if TTC to the motorcycle drops below ~1.0 s, escalate to firm controlled braking\"",
+        "Uncertainty handling — A: \"very low confidence; treat cautiously without overreacting\" vs B: \"Validate low-confidence and duplicate detections... use multi-frame confirmation\"",
+        "Consistency of distance metric — A: \"small bbox indicating proximity\" and elsewhere \"far (≈190 px)\" labeled as far despite larger bbox; B: consistent depth_norm (near ~0.30, far ~0.85) across all objects"
+      ]
+    }
+  ],
+  "leaderboard": [
+    {
+      "model": "spark",
+      "avg_metrics": {
+        "faithfulness": 4.333,
+        "specificity": 5.0,
+        "causality": 5.0,
+        "completeness": 5.0,
+        "actionability": 5.0,
+        "clarity": 4.667,
+        "consistency": 4.0,
+        "uncertainty": 5.0
+      },
+      "avg_overall": 95.3,
+      "wins": 3,
+      "losses": 0,
+      "ties": 0
+    },
+    {
+      "model": "depth_only",
+      "avg_metrics": {
+        "faithfulness": 4.3,
+        "specificity": 4.5,
+        "causality": 4.367,
+        "completeness": 4.167,
+        "actionability": 4.467,
+        "clarity": 4.367,
+        "consistency": 4.733,
+        "uncertainty": 4.2
+      },
+      "avg_overall": 88.03,
+      "wins": 2,
+      "losses": 1,
+      "ties": 0
+    },
+    {
+      "model": "none_spark",
+      "avg_metrics": {
+        "faithfulness": 4.7,
+        "specificity": 4.233,
+        "causality": 4.233,
+        "completeness": 4.367,
+        "actionability": 4.167,
+        "clarity": 4.567,
+        "consistency": 4.1,
+        "uncertainty": 4.333
+      },
+      "avg_overall": 86.63,
+      "wins": 1,
+      "losses": 2,
+      "ties": 0
+    },
+    {
+      "model": "distance_only",
+      "avg_metrics": {
+        "faithfulness": 2.433,
+        "specificity": 3.6,
+        "causality": 3.5,
+        "completeness": 4.0,
+        "actionability": 3.2,
+        "clarity": 3.633,
+        "consistency": 2.767,
+        "uncertainty": 3.4
+      },
+      "avg_overall": 65.93,
+      "wins": 0,
+      "losses": 3,
+      "ties": 0
+    }
+  ],
+  "note": "avg_overall는 각 모델이 참여한 모든 페어에서의 overall(0-100) 평균"
+}

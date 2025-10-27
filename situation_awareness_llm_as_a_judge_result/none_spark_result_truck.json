@@ -1,0 +1,224 @@
+{
+  "overall_risk_level": "caution",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Immediate lateral proximity risk from very-large truck on left potentially encroaching lane",
+      "risk_rationale": "Object 'Truck' has direction_hint left-near and size_hint very-large with large bbox (w=212.6,h=162.4), indicating close, bulky vehicle that can create a squeeze or occlusion.",
+      "objects_involved": [
+        "Truck[left-near, very-large, bbox=[157.7,250.5,212.6,162.4], conf=0.96]",
+        "truck[left-near, very-large, bbox=[159.2,261.5,201.8,155.7], conf=0.781]"
+      ],
+      "time_horizon_sec": 0.7
+    },
+    {
+      "risk_situation": "Right-side close vehicle may drift toward our lane",
+      "risk_rationale": "A large car on the right edge has direction_hint right-near and size_hint large (bbox w=117.3,h=76.9), implying limited lateral clearance and potential merge/encroachment.",
+      "objects_involved": [
+        "car[right-near, large, bbox=[581.3,263.7,117.3,76.9], conf=0.872]"
+      ],
+      "time_horizon_sec": 0.9
+    },
+    {
+      "risk_situation": "Boxed-in condition between left-near truck(s) and right-near car reducing evasive options",
+      "risk_rationale": "Simultaneous presence of very-large left-near truck(s) and a right-near large car narrows usable lane space and elevates side-swipe risk if any vehicle deviates.",
+      "objects_involved": [
+        "Truck[left-near, very-large, bbox=[157.7,250.5,212.6,162.4]]",
+        "truck[left-near, very-large, bbox=[159.2,261.5,201.8,155.7]]",
+        "car[right-near, large, bbox=[581.3,263.7,117.3,76.9]]"
+      ],
+      "time_horizon_sec": 1.2
+    },
+    {
+      "risk_situation": "Possible need to slow for small vehicles ahead in our path",
+      "risk_rationale": "Front-mid small cars (direction_hint front-mid) suggest vehicles ahead that may be slower; early gentle deceleration maintains headway.",
+      "objects_involved": [
+        "car[front-mid, small, bbox=[317.4,221.0,31.6,21.7], conf=0.317]",
+        "car[front-mid, small, bbox=[337.7,221.7,24.9,17.4], conf=0.583]"
+      ],
+      "time_horizon_sec": 1.8
+    },
+    {
+      "risk_situation": "Potential right-side cut-in from multiple right-mid vehicles",
+      "risk_rationale": "Several cars with direction_hint right-mid (medium/small) indicate adjacent/right flow that could merge or cut into our lane.",
+      "objects_involved": [
+        "car[right-mid, medium, bbox=[484.3,239.6,79.9,55.3], conf=0.858]",
+        "car[right-mid, small, bbox=[390.8,235.9,53.8,37.8], conf=0.711]",
+        "car[right-mid, small, bbox=[438.9,230.7,42.0,35.4], conf=0.49]",
+        "car[right-mid, small, bbox=[367.9,226.8,22.0,22.3], conf=0.463]",
+        "car[right-mid, small, bbox=[542.0,239.4,40.6,32.7], conf=0.377]",
+        "car[right-mid, small, bbox=[545.6,228.0,30.8,12.1], conf=0.319]"
+      ],
+      "time_horizon_sec": 2.0
+    },
+    {
+      "risk_situation": "Occluded vehicles emerging from behind left-near truck",
+      "risk_rationale": "Large left-near truck(s) create visual occlusion; left-mid cars (medium/small) may appear suddenly into our lane or across our path.",
+      "objects_involved": [
+        "Truck[left-near, very-large, bbox=[157.7,250.5,212.6,162.4]]",
+        "car[left-mid, medium, bbox=[32.2,229.2,64.3,48.0], conf=0.824]",
+        "car[left-mid, small, bbox=[283.8,223.3,67.1,26.5], conf=0.795]"
+      ],
+      "time_horizon_sec": 2.5
+    },
+    {
+      "risk_situation": "Intersection/turn activity possible ahead (other vehicles may turn across path)",
+      "risk_rationale": "Presence of LeftandUturn (front-near) and PermissiveUTurn (right-mid) signs implies nearby turn zones; other vehicles could execute turns affecting our path even if we are not turning.",
+      "objects_involved": [
+        "LeftandUturn[front-near, small, bbox=[318.3,248.2,23.7,15.4], conf=0.692]",
+        "PermissiveUTurn[right-mid, small, bbox=[386.8,184.2,6.8,8.1], conf=0.734]"
+      ],
+      "time_horizon_sec": 3.0
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Stabilize within current lane center and create gentle longitudinal buffer",
+      "rationale": "Close-proximity Truck (left-near, very-large) and car (right-near, large) reduce lateral margin; smoothing speed opens space without abrupt moves.",
+      "constraints": "No lane change. Avoid harsh steering/braking; use low-jerk deceleration only if following gap decreases."
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Bias slightly away from the left-near truck while staying within lane",
+      "rationale": "Very-large vehicles to the left elevate side-swipe risk; a subtle rightward within-lane position increases clearance.",
+      "constraints": "Keep within lane boundaries; ensure ample clearance to right-near car; do not cross lane lines."
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Adjust speed to maintain time-gap to front-mid small cars",
+      "rationale": "Front-mid small cars may be slower; early, smooth throttle lift or light braking maintains headway.",
+      "constraints": "ACC-style control: gradual deceleration only; avoid sudden speed changes unless collision is imminent."
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Monitor right side for potential cut-ins and avoid accelerating into closing gaps",
+      "rationale": "Multiple right-mid vehicles could merge; holding or slightly reducing speed prevents side conflict.",
+      "constraints": "No lateral departure. Keep predictable trajectory; do not speed up into a gap that is shrinking."
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Treat occlusions around the left-near truck as potential emergence zones",
+      "rationale": "Left-mid cars may appear from behind the truck; slower approach gives time to react.",
+      "constraints": "Maintain visibility; do not overtake the truck within a narrow lateral gap."
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Be prepared for turn-related maneuvers by others near intersection areas",
+      "rationale": "Left/U-turn signs indicate possible cross-traffic behaviors; anticipate braking needs.",
+      "constraints": "Do not initiate any turn or lane change based on sign alone; continue lane-keeping and yield if vehicles turn across path."
+    },
+    {
+      "priority": 7,
+      "response_strategy": "Escalate to firm braking only if any near object intrudes into our lane unexpectedly",
+      "rationale": "Collision avoidance with minimal discomfort; reserve strong inputs for imminent conflicts.",
+      "constraints": "Ensure rear-ward stability; keep steering straight during firm braking unless collision path requires mild evasive input."
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Truck",
+      "risk": "danger",
+      "distance_hint": "near",
+      "depth_hint": "left",
+      "risk_response_advice": "Hold lane, increase longitudinal buffer, and keep a slight rightward within-lane offset to maximize clearance to the very-large truck; avoid passing until space increases."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "near",
+      "depth_hint": "right",
+      "risk_response_advice": "Do not accelerate into the narrow gap; maintain steady speed or slight deceleration to discourage merge conflict and keep predictable lateral position."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "right",
+      "risk_response_advice": "Monitor for cut-in; keep a steady gap and avoid drifting right; be ready to ease off throttle if it signals a merge."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "left",
+      "risk_response_advice": "Left-side traffic near the truck may change lanes; avoid moving left and maintain a centered path."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "left",
+      "risk_response_advice": "Small left-mid vehicle may emerge from occlusion; reduce speed slightly to extend reaction time."
+    },
+    {
+      "label": "truck",
+      "risk": "danger",
+      "distance_hint": "near",
+      "depth_hint": "left",
+      "risk_response_advice": "Treat as same large vehicle presence on the left; keep extra clearance and avoid lateral movements toward it."
+    },
+    {
+      "label": "PermissiveUTurn",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "right",
+      "risk_response_advice": "Expect vehicles to attempt U-turns; maintain controllable speed and be prepared to yield to turning vehicles without changing lanes."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "right",
+      "risk_response_advice": "Potential merge participant; maintain lane and avoid accelerating into its front quarter."
+    },
+    {
+      "label": "LeftandUturn",
+      "risk": "caution",
+      "distance_hint": "near",
+      "depth_hint": "ahead",
+      "risk_response_advice": "Intersection/turn activity possible ahead; anticipate cross-traffic maneuvers and keep speed smooth."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "ahead",
+      "risk_response_advice": "Increase following gap with gentle deceleration; be ready for speed variability ahead."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "right",
+      "risk_response_advice": "Do not drift right; watch for signals indicating intent to merge and respond by easing off throttle."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "right",
+      "risk_response_advice": "Maintain predictable trajectory and avoid closing the gap on its front bumper."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "right",
+      "risk_response_advice": "Monitor with reduced acceleration; prepare for mild braking if it begins a cut-in."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "right",
+      "risk_response_advice": "Keep a steady speed; avoid lateral movement toward its lane."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "mid",
+      "depth_hint": "ahead",
+      "risk_response_advice": "Small front-mid vehicle; maintain time gap and avoid harsh braking unless it slows abruptly."
+    }
+  ]
+}

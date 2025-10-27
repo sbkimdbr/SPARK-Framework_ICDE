@@ -1,0 +1,228 @@
+{
+  "overall_risk_level": "caution",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Pedestrian step-out into marked crosswalk directly ahead of ego path",
+      "risk_rationale": "Closest vulnerable road user near crosswalk with short stopping distance required; any movement toward roadway demands yielding",
+      "objects_involved": [
+        "Pedestrian(bbox=[423.9,227.7,52.0,165.0])",
+        "person(bbox=[422.2,227.2,48.5,154.5])",
+        "CrossWalk(bbox=[296.9,216.8,107.4,8.8])"
+      ],
+      "time_horizon_sec": 1.5
+    },
+    {
+      "risk_situation": "Lead vehicle brakes for crosswalk or signal change",
+      "risk_rationale": "Lead vehicle in lane may slow/stop for crossing pedestrian or signal; need additional headway to avoid abrupt braking",
+      "objects_involved": [
+        "car(bbox=[376.3,215.5,56.2,57.5])",
+        "TrafficStraightandLeft",
+        "PermissiveStraightandLeft",
+        "CrossWalk"
+      ],
+      "time_horizon_sec": 2.0
+    },
+    {
+      "risk_situation": "Work-zone encroachment narrows right side of lane",
+      "risk_rationale": "Construction assets on right shoulder can reduce lateral clearance and trigger evasive responses from nearby traffic",
+      "objects_involved": [
+        "Construction(bbox=[592.1,227.7,95.1,219.7])"
+      ],
+      "time_horizon_sec": 2.2
+    },
+    {
+      "risk_situation": "Right-lane vehicle drifts/merges toward ego lane near work zone",
+      "risk_rationale": "Adjacent vehicles may shift left to avoid cones/equipment, reducing lateral gap to ego",
+      "objects_involved": [
+        "car(bbox=[540.6,222.1,73.7,50.7])",
+        "car(bbox=[534.9,225.5,62.7,32.4])",
+        "Construction(bbox=[592.1,227.7,95.1,219.7])"
+      ],
+      "time_horizon_sec": 2.8
+    },
+    {
+      "risk_situation": "Traffic signal phase changes to yellow/red",
+      "risk_rationale": "Signal may terminate permissive phase; ego may need to stop before intersection and crosswalk",
+      "objects_involved": [
+        "PermissiveStraightandLeft(bbox=[420.6,120.4,12.1,16.7])",
+        "TrafficStraightandLeft(bbox=[404.4,124.0,22.3,8.4])",
+        "TrafficStraightandLeft(bbox=[438.4,124.7,21.4,7.9])"
+      ],
+      "time_horizon_sec": 3.5
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Initiate gentle deceleration and set ACC to a reduced target speed, preparing to stop smoothly before the crosswalk if pedestrian intent is detected",
+      "rationale": "Nearest risk is pedestrian step-out with short time-to-crossing; early speed reduction increases stopping margin",
+      "constraints": "Max deceleration 2.0 m/s^2; remain within lane; stop before the yield/stop line and never within the crosswalk"
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Increase ACC headway to at least 3.0–3.5 seconds to the lead vehicle",
+      "rationale": "Mitigates sudden lead-vehicle braking for crosswalk or signal",
+      "constraints": "Do not close gap; avoid overtakes or lane changes; maintain legal speed"
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Maintain lane-keeping with a slight center-left bias within lane to maximize clearance from the right-side construction",
+      "rationale": "Creates buffer from work-zone encroachment without departing the lane",
+      "constraints": "No lane departure; keep lateral offset within marked lane; respect solid lines and work-zone speed limits"
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Continuously track pedestrian kinematics and crosswalk status; be ready to transition ACC to controlled stop",
+      "rationale": "Early detection of pedestrian motion allows smooth stopping without harsh braking",
+      "constraints": "If pedestrian foot or body enters roadway or crosswalk, commit to a full stop; avoid horn unless necessary for safety"
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Monitor traffic signal for phase change; choose stop/go based on comfortable stopping distance",
+      "rationale": "Prevents red-light entry and supports compliant stopping",
+      "constraints": "If yellow appears and stopping is feasible under 2.0 m/s^2, stop; otherwise proceed cautiously without acceleration"
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Anticipate right-lane vehicles shifting left near the construction; maintain steady speed and yield space if they encroach",
+      "rationale": "Reduces conflict with potential merges from the adjacent lane",
+      "constraints": "Do not accelerate into the gap; avoid sudden steering; allow merging only if safe headway remains"
+    },
+    {
+      "priority": 7,
+      "response_strategy": "Apply work-zone caution: reduced speed, heightened scanning, and readiness for unexpected worker/equipment movement",
+      "rationale": "Work zones are dynamic with variable hazards",
+      "constraints": "Adhere to posted work-zone speed; maintain lane; no lane change unless lane is confirmed blocked with safe clearance"
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Construction",
+      "risk": "caution",
+      "distance_hint": "near-right shoulder, slightly ahead",
+      "depth_hint": "normalized depth 0.315 (near)",
+      "risk_response_advice": "Reduce speed to work-zone limit; keep center-left bias within lane; be prepared for cones/equipment narrowing the lane; do not change lanes unless blockage is confirmed and clearance is safe",
+      "object_notes": "Likely cones or barriers; potential worker entry or debris; may cause adjacent vehicles to encroach left"
+    },
+    {
+      "label": "PermissiveStraightandLeft",
+      "risk": "safe",
+      "distance_hint": "overhead signal, far",
+      "depth_hint": "normalized depth 0.853 (far)",
+      "risk_response_advice": "Proceed only if crosswalk is clear and phase remains permissive; be ready for yellow",
+      "object_notes": "Signal state can change quickly; treat as advisory to prepare for potential stop"
+    },
+    {
+      "label": "Pedestrian",
+      "risk": "caution",
+      "distance_hint": "near-right of ego lane at crosswalk approach",
+      "depth_hint": "normalized depth 0.387 (near)",
+      "risk_response_advice": "Yield; prepare to stop smoothly before crosswalk; maintain low speed and do not pass a yielding vehicle",
+      "object_notes": "Body orientation toward roadway suggests possible entry"
+    },
+    {
+      "label": "TrafficStraightandLeft",
+      "risk": "safe",
+      "distance_hint": "overhead signal, mid-far",
+      "depth_hint": "normalized depth 0.772 (far)",
+      "risk_response_advice": "Track for phase change; plan to stop if yellow appears and stopping distance permits",
+      "object_notes": "Confidence moderate; corroborate with other signal heads"
+    },
+    {
+      "label": "TrafficStraightandLeft",
+      "risk": "safe",
+      "distance_hint": "overhead signal, far",
+      "depth_hint": "normalized depth 0.882 (far)",
+      "risk_response_advice": "Same as other signal head; use as redundancy for phase detection",
+      "object_notes": "Distant and small; treat with caution due to lower confidence"
+    },
+    {
+      "label": "CrossWalk",
+      "risk": "safe",
+      "distance_hint": "immediately ahead across lane",
+      "depth_hint": "normalized depth 0.771 (far-mid visual but functionally near stop line)",
+      "risk_response_advice": "Do not enter when pedestrians are present; stop before the yield/stop line",
+      "object_notes": "Markings indicate pedestrian priority; visibility may be partially occluded by vehicles"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "lead vehicle ahead in lane",
+      "depth_hint": "normalized depth 0.688 (mid)",
+      "risk_response_advice": "Maintain ACC with 3.0–3.5 s headway; anticipate potential braking for pedestrian or signal",
+      "object_notes": "Primary vehicle influencing ego speed"
+    },
+    {
+      "label": "person",
+      "risk": "caution",
+      "distance_hint": "near-right of ego lane at crosswalk approach",
+      "depth_hint": "normalized depth 0.386 (near)",
+      "risk_response_advice": "Treat as same pedestrian cluster; yield and be prepared to stop",
+      "object_notes": "Duplicate detection of nearby pedestrian increases likelihood of actual presence"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "adjacent right lane, slightly ahead",
+      "depth_hint": "normalized depth 0.711 (mid-far)",
+      "risk_response_advice": "Expect left drift to avoid construction; hold steady speed and allow safe space",
+      "object_notes": "Could merge if their lane is constrained by work zone"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "far-left/mid distance traffic",
+      "depth_hint": "normalized depth 0.799 (far)",
+      "risk_response_advice": "Monitor but no action needed beyond normal following",
+      "object_notes": "Not in immediate conflict path"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "far-left/mid distance traffic",
+      "depth_hint": "normalized depth 0.814 (far)",
+      "risk_response_advice": "Maintain situational awareness; no speed changes required",
+      "object_notes": "Low influence on ego path"
+    },
+    {
+      "label": "truck",
+      "risk": "safe",
+      "distance_hint": "far lane ahead-left",
+      "depth_hint": "normalized depth 0.808 (far)",
+      "risk_response_advice": "Monitor for slow acceleration or wide turns",
+      "object_notes": "Large vehicle; keep additional following space if it enters ego lane"
+    },
+    {
+      "label": "bus",
+      "risk": "safe",
+      "distance_hint": "far ahead-left",
+      "depth_hint": "normalized depth 0.847 (far)",
+      "risk_response_advice": "Observe for stop/merge; no immediate action",
+      "object_notes": "May stop unexpectedly if near a bus stop"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "far traffic ahead-left",
+      "depth_hint": "normalized depth 0.808 (far)",
+      "risk_response_advice": "No change; continue monitoring",
+      "object_notes": "Low confidence duplicate of nearby vehicles"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "adjacent right lane, slightly ahead",
+      "depth_hint": "normalized depth 0.713 (mid-far)",
+      "risk_response_advice": "Maintain buffer; avoid pulling alongside near work zone",
+      "object_notes": "Possible duplicate/second car in right lane cluster"
+    },
+    {
+      "label": "person",
+      "risk": "safe",
+      "distance_hint": "far-left sidewalk",
+      "depth_hint": "normalized depth 0.781 (far)",
+      "risk_response_advice": "Monitor; no path conflict expected",
+      "object_notes": "Likely pedestrian on sidewalk with no crossing intent"
+    }
+  ]
+}

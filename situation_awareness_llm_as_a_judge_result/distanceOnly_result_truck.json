@@ -1,0 +1,222 @@
+{
+  "overall_risk_level": "danger",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Opposing/adjacent vehicles initiate left/U-turn across ego path at an intersection",
+      "risk_rationale": "Left and U-turn permitted signage combined with multiple close, center-lane vehicles marked as danger indicates likely turning/crossing across ego’s lane",
+      "objects_involved": [
+        "LeftandUturn(sign cx~330)",
+        "car(cx~317 danger)",
+        "car(cx~333 danger)",
+        "car(cx~350 danger)",
+        "car(cx~371 danger)",
+        "car(cx~379 danger)",
+        "car(cx~418 danger)"
+      ],
+      "time_horizon_sec": 1.2
+    },
+    {
+      "risk_situation": "Lead heavy vehicle decelerates or stops abruptly, occluding downstream traffic",
+      "risk_rationale": "Close trucks ahead with partial lane occlusion increase short headway risk and hide crossing traffic",
+      "objects_involved": [
+        "Truck(cx~264 caution)",
+        "truck(cx~260 caution)"
+      ],
+      "time_horizon_sec": 1.5
+    },
+    {
+      "risk_situation": "Center-lane congestion/queue spillback into intersection",
+      "risk_rationale": "Cluster of close vehicles ahead near lane center suggests forming queue through/near intersection",
+      "objects_involved": [
+        "car(cx~317 danger)",
+        "car(cx~333 danger)",
+        "car(cx~350 danger)",
+        "car(cx~371 danger)",
+        "car(cx~379 danger)",
+        "car(cx~418 danger)",
+        "Truck(cx~264 caution)"
+      ],
+      "time_horizon_sec": 1.6
+    },
+    {
+      "risk_situation": "Right-front vehicle merges/cuts into ego lane near intersection",
+      "risk_rationale": "Adjacent right-front cars at close range may seek positional advantage approaching intersection",
+      "objects_involved": [
+        "car(cx~524 caution)",
+        "car(cx~562 safe)",
+        "car(cx~561 safe)"
+      ],
+      "time_horizon_sec": 1.8
+    },
+    {
+      "risk_situation": "Permissive U-turn conditions create unpredictable gaps and turning priorities",
+      "risk_rationale": "Permissive U-turn sign indicates cross-traffic may attempt U-turns without protected phase; yielding behavior required",
+      "objects_involved": [
+        "PermissiveUTurn(sign cx~390)",
+        "LeftandUturn(sign cx~330)"
+      ],
+      "time_horizon_sec": 2.2
+    },
+    {
+      "risk_situation": "Visibility limitations from large vehicles cause late detection of hazards",
+      "risk_rationale": "Front trucks partially block view of pedestrians/crossing traffic, increasing reaction time needs",
+      "objects_involved": [
+        "Truck(cx~264 caution)",
+        "truck(cx~260 caution)"
+      ],
+      "time_horizon_sec": 2.6
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Begin smooth speed reduction and increase time gap to the lead vehicle; set ACC to a lower target speed and maximum headway",
+      "rationale": "Multiple near-field danger objects and permissive turning increase likelihood of sudden conflicts; more time/space reduces braking intensity",
+      "constraints": "Maintain lane; deceleration gentle (<= 2.0 m/s^2, low jerk); comply with posted speed; avoid harsh steering or acceleration"
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Prepare to yield to vehicles performing left/U-turns; cover the brake and be ready to stop before the intersection if cross-traffic commits",
+      "rationale": "Left/U-turn permitted signs and central cluster of vehicles indicate likely turn-across-path scenarios",
+      "constraints": "Do not enter the intersection unless the exit is clear; keep lane position centered; no horn/aggressive maneuvers unless collision imminent"
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Maintain strong lane centering and avoid lane changes near the intersection; keep offset minimal",
+      "rationale": "Adjacent right-front vehicles may merge; lateral stability reduces side-swipe risk",
+      "constraints": "No lane departure unless lane is confirmed blocked and lateral clearance is safe; keep within lane markings"
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Increase visual scanning frequency toward center-front and right-front; look beyond trucks when possible without lateral drift",
+      "rationale": "Large vehicles ahead occlude cross-traffic and VRUs, necessitating earlier detection",
+      "constraints": "Keep steering inputs smooth; maintain lane center; do not overcorrect or weave"
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Modulate approach to the intersection with a conservative speed cap",
+      "rationale": "Intersection environment with permissive turns; lower approach speed reduces conflict severity and stopping distance",
+      "constraints": "Adhere to posted limit; if unknown, do not exceed a conservative urban approach speed; avoid abrupt deceleration"
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Avoid entering the intersection if traffic ahead may stop within it (block-the-box prevention)",
+      "rationale": "Center-lane queue spillback risk could trap ego in the intersection",
+      "constraints": "Proceed only if the far side lane space is sufficient; maintain lane and safe headway"
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Truck",
+      "risk": "caution",
+      "distance_hint": "close ahead-left (~150 px), large footprint",
+      "depth_hint": "occluding downstream view; relative speed unknown",
+      "risk_response_advice": "Track as lead vehicle with ACC at maximum headway; anticipate gradual slowing; avoid tight following. Note: Large vehicle may mask crossing traffic near intersection."
+    },
+    {
+      "label": "PermissiveUTurn",
+      "risk": "caution",
+      "distance_hint": "intersection signage ahead-right (~158 px)",
+      "depth_hint": "static sign; indicates permissive turning conditions",
+      "risk_response_advice": "Prepare to yield to U-turning vehicles lacking protected phase; increase vigilance at conflict points. Note: Expect unpredictable turn gaps."
+    },
+    {
+      "label": "LeftandUturn",
+      "risk": "danger",
+      "distance_hint": "intersection signage near center (~91 px)",
+      "depth_hint": "static sign; immediate relevance",
+      "risk_response_advice": "Expect opposing left/U-turns across ego path; approach ready to stop before intersection. Note: Do not commit if cross-traffic is entering."
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "far right-edge (~208 px)",
+      "depth_hint": "likely separate lane; low interaction",
+      "risk_response_advice": "Monitor with low priority; maintain lane and spacing. Note: Keep awareness if it accelerates toward intersection gap."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "right-front adjacent (~159 px)",
+      "depth_hint": "possible lane-change into ego; relative motion uncertain",
+      "risk_response_advice": "Hold steady speed and lane center; leave space buffer on right; avoid overlapping blind spot. Note: Watch for turn signal or drift toward lane line."
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "far left (~245 px)",
+      "depth_hint": "separate lane/direction; low interaction",
+      "risk_response_advice": "Passive monitoring only. Note: Maintain awareness of potential opposing left turn."
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "center-front close (~116 px)",
+      "depth_hint": "likely in/near ego lane; potential to turn or stop",
+      "risk_response_advice": "Reduce speed smoothly; be prepared to stop; maintain headway. Note: High likelihood of turn-across-path at intersection."
+    },
+    {
+      "label": "truck",
+      "risk": "caution",
+      "distance_hint": "close ahead-left (~143 px), overlapping detection with other truck",
+      "depth_hint": "occluding; heavy vehicle dynamics",
+      "risk_response_advice": "Treat as lead vehicle; avoid tight following; visibility caution. Note: Overlap may indicate two detections of the same vehicle."
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "center-right close (~115 px)",
+      "depth_hint": "near conflict zone; could merge or turn",
+      "risk_response_advice": "Keep lane, ease speed, prepare to yield if it turns across. Note: Watch for lateral drift toward ego lane."
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "center close (~115 px)",
+      "depth_hint": "clustered with other center vehicles",
+      "risk_response_advice": "Increase time gap; anticipate stop-and-go. Note: Queue formation probable."
+    },
+    {
+      "label": "car",
+      "risk": "caution",
+      "distance_hint": "center-right (~140 px)",
+      "depth_hint": "moderate proximity; may follow lead vehicles",
+      "risk_response_advice": "Monitor spacing; avoid compression of gaps. Note: Could be influenced by turning traffic ahead."
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "center close (~116 px)",
+      "depth_hint": "potential cross-path turner",
+      "risk_response_advice": "Be ready to brake; do not accelerate into the gap. Note: Intersection conflict likely."
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "right-front (~195 px)",
+      "depth_hint": "separate lane; low immediate risk",
+      "risk_response_advice": "Continue monitoring; maintain buffer. Note: Could become cautious if it signals/merges."
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "right-front (~204 px)",
+      "depth_hint": "separate lane; low immediate risk",
+      "risk_response_advice": "Maintain current course and spacing. Note: Watch for synchronized movement with adjacent car."
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "center close (~115 px)",
+      "depth_hint": "near the turning conflict zone",
+      "risk_response_advice": "Maintain conservative speed; prepare to yield. Note: Part of central cluster indicating intersection activity."
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "center close (~114 px)",
+      "depth_hint": "clustered; relative motion uncertain",
+      "risk_response_advice": "Do not close the gap; prepare for stop. Note: High uncertainty due to multiple vehicles converging near intersection."
+    }
+  ]
+}

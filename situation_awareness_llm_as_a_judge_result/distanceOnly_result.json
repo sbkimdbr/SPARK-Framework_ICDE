@@ -1,0 +1,197 @@
+{
+  "overall_risk_level": "danger",
+  "object_possible_scenarios": [
+    {
+      "risk_situation": "Lead vehicles ahead may brake or cut-in, causing rapid closing gap",
+      "risk_rationale": "Multiple close-by cars detected in the ego lane region with short apparent distance; low to medium confidence duplicates suggest a dense traffic cluster directly ahead",
+      "objects_involved": [
+        "Car(108px, center-front)",
+        "Car(111px, front-right)",
+        "car(106px, center-front, low-conf)",
+        "car(110px, front-right, low-conf)",
+        "car(112px, center-front, low-conf)"
+      ],
+      "time_horizon_sec": 1.5
+    },
+    {
+      "risk_situation": "Motorcycle from front-left may drift into ego lane",
+      "risk_rationale": "Two motorcycle detections on front-left at short range; motorcyclists can change position quickly, increasing side-swipe risk",
+      "objects_involved": [
+        "Motorcycle(139px, front-left)",
+        "motorcycle(131px, front-left, low-conf)"
+      ],
+      "time_horizon_sec": 2.2
+    },
+    {
+      "risk_situation": "Adjacent/front-right car may merge into ego lane",
+      "risk_rationale": "Close car on front-right with small bbox indicating proximity; potential lane encroachment during congestion",
+      "objects_involved": [
+        "Car(111px, front-right)",
+        "car(127px, far-right)"
+      ],
+      "time_horizon_sec": 2.5
+    },
+    {
+      "risk_situation": "Regulatory: Upcoming no-right-turn zone; illegal right turn or other vehicles turning right could conflict",
+      "risk_rationale": "Multiple detections of No Right Turn/Prohibited Right Turn signs; approaching intersection implies rule compliance and vigilance for others violating",
+      "objects_involved": [
+        "NoRightTurn(84px, right-front)",
+        "NoRightTurn(84px, right-front, duplicate)",
+        "ProhibitedRightturn(163px, right-front)"
+      ],
+      "time_horizon_sec": 2.8
+    },
+    {
+      "risk_situation": "Pedestrian on left may step into roadway",
+      "risk_rationale": "Detected person near curb/side with moderate distance; potential lateral movement into lane",
+      "objects_involved": [
+        "person(156px, front-left)"
+      ],
+      "time_horizon_sec": 3.5
+    }
+  ],
+  "intrinsic_situation_awareness": [
+    {
+      "priority": 1,
+      "response_strategy": "Smoothly reduce ACC set speed and increase time gap; prepare gentle braking while maintaining lane center",
+      "rationale": "Dense vehicle cluster directly ahead creates a short time-to-collision; early speed reduction increases buffer and reduces need for sudden braking",
+      "constraints": "No abrupt inputs; limit deceleration to comfortable levels and keep within lane markers; do not initiate lane change without confirmed clearance"
+    },
+    {
+      "priority": 2,
+      "response_strategy": "Track lead vehicle with forward collision monitoring; apply progressive braking if gap continues to shrink",
+      "rationale": "Mitigates risk from possible sudden braking or cut-in by lead vehicles",
+      "constraints": "Jerk-limited braking; maintain tire grip margin and avoid triggering ABS unless necessary"
+    },
+    {
+      "priority": 3,
+      "response_strategy": "Hold steady lane position and avoid edging right; give extra lateral buffer to front-left motorcycle",
+      "rationale": "Motorcycle may drift toward ego lane; predictable path and small lateral buffer reduce side-swipe risk",
+      "constraints": "Stay centered within lane; no lateral departure unless lane is confirmed blocked and adjacent lane is clear"
+    },
+    {
+      "priority": 4,
+      "response_strategy": "Do not perform a right turn; keep right-turn indicator off and plan to proceed straight through the junction",
+      "rationale": "Compliance with no-right-turn signage prevents illegal maneuver and potential conflicts",
+      "constraints": "Follow local traffic rules and signals; if in a right-turn-only lane, continue straight only where permitted or prepare a safe legal reroute"
+    },
+    {
+      "priority": 5,
+      "response_strategy": "Increase vigilance for pedestrian movement on the left; be ready to yield with smooth braking if they step off the curb",
+      "rationale": "Early detection and gentle deceleration provide safe stopping distance for vulnerable road users",
+      "constraints": "Avoid hard braking unless pedestrian encroaches into lane; maintain rear-vehicle awareness when slowing"
+    },
+    {
+      "priority": 6,
+      "response_strategy": "Maintain defensive following distance and avoid acceleration until the scene opens up",
+      "rationale": "Prevents compression into the cluster ahead and preserves reaction time",
+      "constraints": "Respect posted speed limits and traffic signal phases; keep traction and vehicle stability safeguards"
+    }
+  ],
+  "object_response_guide": [
+    {
+      "label": "Motorcycle",
+      "risk": "caution",
+      "distance_hint": "mid-range (≈139 px) and growing apparent size",
+      "depth_hint": "front-left",
+      "risk_response_advice": "Maintain lane center and steady speed; avoid drifting right; anticipate subtle lateral movements; be ready for gentle braking if it encroaches",
+      "object_notes": "confidence=0.929, bbox=[151.7,278.1,71.1,121.9]"
+    },
+    {
+      "label": "ProhibitedRightturn",
+      "risk": "caution",
+      "distance_hint": "mid-range (≈163 px)",
+      "depth_hint": "right-front",
+      "risk_response_advice": "Plan route to avoid right turn; continue straight; monitor others for illegal right turns",
+      "object_notes": "confidence=0.918, regulatory sign; bbox=[400.7,183.9,17.1,18.4]"
+    },
+    {
+      "label": "Car",
+      "risk": "danger",
+      "distance_hint": "near (≈108 px)",
+      "depth_hint": "center-front",
+      "risk_response_advice": "Increase ACC gap and gently decelerate; prepare for additional braking if its brake lights illuminate or it cuts in",
+      "object_notes": "confidence=0.91, likely lead vehicle; bbox=[286.0,232.2,31.0,21.4]"
+    },
+    {
+      "label": "NoRightTurn",
+      "risk": "danger",
+      "distance_hint": "very near (≈84 px)",
+      "depth_hint": "right-front",
+      "risk_response_advice": "Do not turn right; proceed straight; anticipate vehicles ahead slowing or repositioning for compliance",
+      "object_notes": "confidence=0.894, regulatory sign; bbox=[331.0,257.6,29.6,10.3]"
+    },
+    {
+      "label": "Car",
+      "risk": "danger",
+      "distance_hint": "near (≈111 px)",
+      "depth_hint": "front-right",
+      "risk_response_advice": "Maintain lane position; avoid accelerating; be prepared for a right-to-left merge into your lane",
+      "object_notes": "confidence=0.884, small bbox suggests proximity; bbox=[326.5,225.2,18.3,16.9]"
+    },
+    {
+      "label": "NoRightTurn",
+      "risk": "danger",
+      "distance_hint": "very near (≈84 px)",
+      "depth_hint": "right-front",
+      "risk_response_advice": "Treat as confirmation of the same restriction; continue straight without signaling right",
+      "object_notes": "confidence=0.89, duplicate detection of the same sign; bbox=[331.3,257.7,29.4,10.4]"
+    },
+    {
+      "label": "car",
+      "risk": "safe",
+      "distance_hint": "far (≈190 px)",
+      "depth_hint": "front-left",
+      "risk_response_advice": "Maintain awareness; no immediate action required",
+      "object_notes": "confidence=0.83, likely parked or in adjacent lane; bbox=[92.1,255.7,124.9,98.5]"
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "near (≈106 px)",
+      "depth_hint": "center-front",
+      "risk_response_advice": "Consider as part of the lead-vehicle cluster; maintain increased following distance",
+      "object_notes": "confidence=0.66, possible duplicate of lead car; bbox=[286.2,234.5,29.4,18.1]"
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "near (≈110 px)",
+      "depth_hint": "front-right",
+      "risk_response_advice": "Monitor for merge; avoid moving right; keep steady gap",
+      "object_notes": "confidence=0.648, may duplicate front-right car; bbox=[327.2,226.2,17.6,14.4]"
+    },
+    {
+      "label": "motorcycle",
+      "risk": "danger",
+      "distance_hint": "mid-range (≈131 px)",
+      "depth_hint": "front-left",
+      "risk_response_advice": "Keep predictable trajectory; avoid lateral adjustments; be ready to brake smoothly if it enters your lane",
+      "object_notes": "confidence=0.631, potentially same rider as higher-confidence detection; bbox=[152.9,295.8,65.9,84.1]"
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "near (≈112 px)",
+      "depth_hint": "center-front",
+      "risk_response_advice": "Maintain time gap; anticipate synchronized braking within the vehicle cluster",
+      "object_notes": "confidence=0.585, small bbox; bbox=[303.6,224.9,16.1,13.4]"
+    },
+    {
+      "label": "person",
+      "risk": "caution",
+      "distance_hint": "mid-range (≈156 px)",
+      "depth_hint": "front-left",
+      "risk_response_advice": "Scan for movement toward the lane; yield with smooth braking if they step off the curb",
+      "object_notes": "confidence=0.408, low confidence detection; bbox=[157.0,242.1,27.1,40.4]"
+    },
+    {
+      "label": "car",
+      "risk": "danger",
+      "distance_hint": "mid-range (≈127 px)",
+      "depth_hint": "far-right",
+      "risk_response_advice": "Watch for a potential merge from right; avoid moving right; maintain steady speed",
+      "object_notes": "confidence=0.254, very low confidence; treat cautiously without overreacting; bbox=[420.3,235.5,16.1,14.2]"
+    }
+  ]
+}
